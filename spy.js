@@ -9599,7 +9599,7 @@ var WG_CONFIG = {
       d: "Torri di vetro, maxischermi e la sede della Vespera Corp. Ogni lampione ha una telecamera, ogni telecamera ha un archivio, e qualcuno lo sta leggendo.",
       p: ["Torre Vespera", "La piazza degli schermi", "Sky lounge al sessantesimo piano"], ctl: "Vespera Corp", r: 4,
       path: "M330 0H700L720 150L560 95L360 120Z" },
-    { f: "65123383", id: "vita", n: "Vita di copertura", k: "Campus e quartieri · est", c: "#8ee3a8", x: 85.5, y: 28, z: 1.8,
+    { f: "65123383", id: "vita", n: "Vita di copertura", k: "Campus e quartieri · est", c: "#8ee3a8", x: 79, y: 30, z: 1.8,
       d: "Lezioni, turni al bar, coinquilini e cene di famiglia: la vita che gli agenti devono proteggere. È il distretto più tranquillo, finché qualcuno non suona al citofono.",
       p: ["Velvet University", "Il caffè sotto casa", "Appartamenti condivisi"], ctl: "Nessuno, per ora", r: 1,
       path: "M700 0H1000V330C960 348 910 380 860 410L740 330L640 220L720 150Z" },
@@ -9610,7 +9610,7 @@ var WG_CONFIG = {
     { f: "65123377", id: "halo", n: "The Halo", k: "Sotto il Seraph Mall", c: "#ffd6ec", x: 50.5, y: 34.2, z: 2.6, hq: 1,
       d: "Il quartier generale di ANGEL, sotto le gallerie commerciali. Si entra da un ascensore che scende più in basso del previsto. Qui aspettano l’handler, i gadget e l’incarico.",
       p: ["Sala briefing", "Laboratorio gadget", "Armadio delle coperture"], ctl: "ANGEL", r: 1,
-      path: "M459 205a46 46 0 1 0 92 0a46 46 0 1 0 -92 0Z" },
+      path: "M455 307.5a50 50 0 1 0 100 0a50 50 0 1 0 -100 0Z" },
     { f: "65123378", id: "mirror", n: "Mirror District", k: "Moda e redazioni · ovest", c: "#ffb547", x: 17, y: 65, z: 1.8,
       d: "Passerelle, atelier e redazioni: tra un casting e un servizio fotografico una voce fa il giro della città in poche ore. Ogni foto è un indizio, ogni flash un rischio.",
       p: ["La passerella del Mirror", "Redazione di Mirror Magazine", "Atelier e showroom"], ctl: "Le riviste", r: 2,
@@ -9628,11 +9628,13 @@ var WG_CONFIG = {
   function mapArt() {
     var land = "M0 0H1000V330C960 348 910 380 860 410C800 445 720 462 650 476C590 500 520 545 470 600H0Z";
     return (
-      '<svg class="sp-map-art" viewBox="0 0 1000 600" aria-hidden="false" role="group" aria-label="Distretti di Velvet City">' +
+      '<svg class="sp-map-art" viewBox="0 0 1000 900" aria-hidden="false" role="group" aria-label="Distretti di Velvet City">' +
       '<defs><pattern id="sp-wv" width="22" height="10" patternUnits="userSpaceOnUse"><path d="M0 5c3-3 8-3 11 0s8 3 11 0" class="m-wave"/></pattern><clipPath id="sp-land"><path d="' + land + '"/></clipPath></defs>' +
-      '<rect class="m-sea" width="1000" height="600" data-sea="1"/><rect width="1000" height="600" fill="url(#sp-wv)" opacity=".6" pointer-events="none"/>' +
-      '<path class="m-land" d="' + land + '"/>' +
-      DIST.map(function (D) {
+      '<rect class="m-sea" width="1000" height="900" data-sea="1"/><rect width="1000" height="900" fill="url(#sp-wv)" opacity=".6" pointer-events="none"/>' +
+      '<g transform="scale(1 1.5)"><path class="m-land" d="' + land + '"/>' +
+      DIST.filter(function (D) {
+        return !D.hq;
+      }).map(function (D) {
         return '<path class="m-d' + (D.hq ? " is-hq" : "") + '" data-f="' + D.f + '" d="' + D.path + '" style="--dc:' + D.c + '"><title>' + esc(D.n) + "</title></path>";
       }).join("") +
       '<g class="m-deco" clip-path="url(#sp-land)" pointer-events="none">' +
@@ -9645,11 +9647,16 @@ var WG_CONFIG = {
       '<path class="m-run" d="M60 540 300 300"/>' +
       '<path class="m-track" d="M650 300c40-22 95-2 115 30s-8 62-60 72-95-20-84-52 8-38 29-50z"/>' +
       '<path class="m-box" d="M470 420h22v12h-22zM496 420h22v12h-22zM470 436h22v12h-22zM522 436h22v12h-22zM600 440h20v12h-20zM600 456h20v12h-20z"/>' +
-      '<circle class="m-mall" cx="505" cy="205" r="24"/><circle class="m-halo" cx="505" cy="205" r="40"/>' +
       "</g>" +
       '<path class="m-coast" d="' + COAST + '"/>' +
-      '<path class="m-pier" d="M612 491l16 28M565 518l14 28M700 466l12 26M780 440l12 24"/>' +
-      '<text class="m-lbl is-sea" x="830" y="560">OCEANO PACIFICO</text>' +
+      '<path class="m-pier" d="M612 491l16 28M565 518l14 28M700 466l12 26M780 440l12 24"/></g>' +
+      '<g pointer-events="none"><circle class="m-mall" cx="505" cy="307.5" r="26"/><circle class="m-halo" cx="505" cy="307.5" r="44"/></g>' +
+      DIST.filter(function (D) {
+        return D.hq;
+      }).map(function (D) {
+        return '<path class="m-d is-hq" data-f="' + D.f + '" d="' + D.path + '" style="--dc:' + D.c + '"><title>' + esc(D.n) + "</title></path>";
+      }).join("") +
+      '<text class="m-lbl is-sea" x="800" y="850">OCEANO PACIFICO</text>' +
       "</svg>"
     );
   }
@@ -9670,7 +9677,14 @@ var WG_CONFIG = {
     if (LIVE[f]) return LIVE[f];
     LIVE[f] = fetch("/?f=" + f, { credentials: "same-origin" })
       .then(function (r) {
-        return r.text();
+        return r.arrayBuffer();
+      })
+      .then(function (buf) {
+        try {
+          return new TextDecoder(d.characterSet || "utf-8").decode(buf);
+        } catch (e) {
+          return new TextDecoder().decode(buf);
+        }
       })
       .then(function (h) {
         var doc = new DOMParser().parseFromString(h, "text/html");
@@ -9726,11 +9740,11 @@ var WG_CONFIG = {
       '<p class="sp-map-k">trascina per spostarti &middot; clic e rotella (o +) per avvicinarti</p>' +
       '<span class="sp-map-scale" aria-hidden="true"><i></i>1 km</span>' +
       "</div>" +
-      '<aside class="sp-dist" aria-live="polite"><div class="sp-dchips" role="toolbar" aria-label="Distretti">' +
+      '<aside class="sp-dist" aria-live="polite"><div class="sp-dist-in"><div class="sp-dchips" role="toolbar" aria-label="Distretti">' +
       DIST.map(function (D) {
         return '<button type="button" data-f="' + D.f + '" style="--dc:' + D.c + '"><i></i>' + esc(D.n) + "</button>";
       }).join("") +
-      '</div><div class="sp-dcard"></div></aside>';
+      '</div><div class="sp-dcard"></div></div></aside>';
     var stage = q(".sp-map", box),
       world = q(".sp-map-world", box),
       card = q(".sp-dcard", box),
