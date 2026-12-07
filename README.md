@@ -23,26 +23,28 @@ nelle pagine di errore ("Segnale perso"), dove ForumFree non carica i riquadri H
 
 ## L'identita'
 
-- **Missione** (notte, predefinito): nero melanzana, vetro scuro, cromo e rosa shocking, con la griglia
-  rosa di un sistema operativo Y2K sopra lo skyline di Velvet City. **Copertura** (giorno): lavanda perla,
-  finestre bianche con le barre lilla. Il pulsante con gli occhiali da sole, in alto a destra, cambia tema.
-- Ogni riquadro e' una **finestra di ANGEL OS**: barra con il titolo in pixel e i tre pallini.
-- Le sezioni sono **file con l'anteprima**: foto in bianco e nero con la tinta rosa-viola, a colori quando le guardi.
-- Chi scrive porta il **tesserino** appeso al cordino, con l'ologramma che scorre sul ritratto.
-- Caratteri: Unbounded (titoli), Bodoni Moda (eleganza e citazioni), Manrope (testo), Space Mono (dati),
-  Silkscreen (barre delle finestre), Nothing You Could Do (il post-it).
-- Foto da Unsplash; ali, aureola, telefono a conchiglia, mappa e simboli degli archetipi sono disegnati in codice.
+- **Copertura** (giorno, predefinito): griglia rosa confetto, finestre bianche con le barre azzurre.
+  **Missione** (notte): nero caldo, vetro scuro, rosa e azzurro. L'app Tema del telefono cambia tema.
+- Niente barra dei menu: il menu e' un **telefono a conchiglia** in basso a destra (Alt+M). Chiuso mostra
+  l'ora di Velvet City e le novita'; aperto mostra le app: sezioni, Linea aperta, Messaggi, Notifiche,
+  Discussioni, Tocca a te, Identita', Utenti, Cerca, Account, Tema. La barra di ForumFree resta nascosta.
+- **Linea aperta** (la tagboard, come una chat di gruppo) e **Messaggi** (il Messenger di ForumFree vestito
+  da SMS) si aprono dentro lo schermo del telefono; dalla app Messaggi si apre anche il Messenger completo.
+- Ogni riquadro e' una **finestra di ANGEL OS**; le sezioni sono polaroid; chi scrive porta il **tesserino**.
+- Caratteri: Unbounded, Bodoni Moda, Manrope, Space Mono, Silkscreen, Nothing You Could Do.
+- Foto da Unsplash; ali, aureola, telefoni, mappa e simboli degli archetipi sono disegnati in codice.
 
 ## La homepage
 
-Lo skyline rosa sull'acqua con i brillantini, il **telefono che squilla** (rispondendo si apre il briefing
-per le nuove reclute), il post-it, il **ticker delle voci** di Velvet City; le finestre di stato (l'ora e il
-cielo di Velvet City, il **livello di allerta**, la **Velvet List**, gli agenti in linea); le ultime
-trasmissioni, il briefing e gli handler di turno; la **mappa operativa** con un segnaposto per ogni quartiere;
-il **conteggio degli agenti per archetipo** e gli ultimi arrivi.
+Lo skyline rosa con i brillantini, il **telefono che squilla** (il briefing per le reclute), il post-it e il
+ticker; l'ora e il cielo di Velvet City, il **livello di allerta**, la **Velvet List**, gli agenti in linea;
+le ultime trasmissioni e il briefing; la **mappa operativa**: otto distretti che si accendono, zoom con la
+rotella o con +, trascinamento, e il fascicolo di ogni distretto (controllo, rischio, luoghi, missioni
+aperte lette dalla sezione, Entra e Apri una missione). I distretti sono nel blocco `DIST` di `spy.js`.
+Sotto: il conteggio degli agenti per archetipo e gli ultimi arrivi.
 
 Nel riquadro homepage: `data-spy-alert="3"` (allerta da 1 a 5) e `data-spy-list="47/12"` (nomi sulla
-Velvet List / gia' decriptati). L'ora e il meteo sono quelli della costa del Pacifico (Open-Meteo, senza chiavi).
+Velvet List / gia' decriptati).
 
 ## Il sistema: Protocollo Angel
 
@@ -52,16 +54,32 @@ Regolamento casalingo basato su **Blades in the Dark** (Forged in the Dark).
   (Hackerare, Indagare, Congegnare, Osservare), *Azione* (Combattere, Acrobazie, Guidare, Infiltrarsi).
 - **Pressione** da 0 a 9, **Esposizione** della copertura da 0 a 4, fino a quattro **Cicatrici**.
 - **Archetipi**: Face, Glitch, Ghost, Striker, Driver, Gadget, Mastermind (`VILL` in `spy.js`).
+- **Talenti**: sei per archetipo (`SPY_TALENTI` in `spy.js`). Nel dossier basta il nome: la skin aggiunge
+  effetto, frequenza e colore. **Specialita'**: fino a tre, dalla vita di copertura.
 
 ## Le schede
 
 Una scheda e' il primo messaggio di una discussione in Dossier approvati (o in revisione), con righe
 `Campo: valore`. Campi letti: Nome, Nome in codice, Ritratto, Volto, Archetipo, Ruolo, Grado, Copertura,
 Eta', Residenza, Squadra, Handler, Sfogo, le dodici azioni, Pressione, Esposizione, Cicatrici, Talenti,
-Gadget, Citazione, Interpretato da, Moodboard. Parti del racconto (in grassetto): Aspetto, Carattere,
-Storia, Copertura, Legami, Moodboard.
+Specialita', Gadget, Citazione, Interpretato da, Moodboard. Parti del racconto (in grassetto): Aspetto,
+Carattere, Storia, Copertura, Legami, Moodboard.
 
 Ogni account puo' avere fino a **6 agenti** (`pgLimit` in `WG_CONFIG`).
+
+## Il Manuale
+
+Le discussioni della sezione Il Manuale si scrivono in BBCode semplice e la skin le impagina (copertina,
+capitoli, indice che segue la lettura, capitolo precedente e successivo):
+
+- una riga tutta in **grassetto** = un capitolo dell'indice; una riga breve tutta in *corsivo* = un sottotitolo;
+- il corsivo prima del primo capitolo = l'introduzione;
+- righe che iniziano con `- ` = elenco; con `- Nome: testo` diventano schede;
+- `Nota:`, `Attenzione:`, `Importante:`, `Esempio:`, `Consiglio:`, `In breve:` a inizio riga = riquadri;
+- `[tabella: dadi]`, `[tabella: azioni]`, `[tabella: archetipi]`, `[tabella: talenti]` = tabelle automatiche;
+- un blocco `[code]` diventa un modello con il tasto Copia.
+
+L'ordine dei capitoli e' nel blocco `MANUAL` di `spy.js`.
 
 ## Aggiornare
 
