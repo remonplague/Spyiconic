@@ -3552,13 +3552,13 @@ input[type=text], input[type=password], input[type=search], select, textarea{bor
 html.wg-light{
  --page:#fde9f1; --frame:#fffafc; --panel:#ffffff; --panel2:#fff5f9; --panel3:#ffe9f2; --tile:#ffdeeb; --head:#fffafc;
  --line:#f9dce8; --line2:#f2c9da; --line3:#e6a9c4;
- --text:#3b2630; --text-strong:#24131c; --soft:#4d3540; --muted:#8a6878; --dim:#9a7888; --faint:#bb97a8;
- --gold:#ff4f9e; --gold-text:#d81e75; --red:#e0304f; --rose:#d81e75; --acc-rgb:255,79,158; --on-acc:#fff;
+ --text:#2e1a24; --text-strong:#1c0b14; --soft:#3f2732; --muted:#6a4657; --dim:#7a5567; --faint:#93707f;
+ --gold:#ff4f9e; --gold-text:#c1105f; --red:#d0243f; --rose:#c1105f; --acc-rgb:255,79,158; --on-acc:#fff;
  --floo:#3aa3f0; --floo-rgb:58,163,240; --cy:#2f96e6; --cy-rgb:47,150,230;
  --silver:#6d5a64; --silver-2:#a08c96;
  --brass:linear-gradient(180deg,#ffc2df 0%,#ff6fb0 42%,#ff3d93 55%,#ff77b6 80%,#ffd0e6 100%);
- --bar:linear-gradient(180deg,#d9f0ff 0%,#a9dbff 48%,#8ecdfb 52%,#b4e0ff 100%);
- --bar-text:#ffffff; --bar-dot:#ff4f9e;
+ --bar:linear-gradient(180deg,#b8e2ff 0%,#78c2f6 46%,#58aeee 54%,#86cbfb 100%);
+ --bar-text:#103457; --bar-dot:#ff4f9e;
  --task:linear-gradient(180deg, #ffffff 0%, #ffeef6 46%, #ffd6e8 52%, #ffe6f1 100%);
  --ink-rgb:36,19,28; --shade-rgb:180,90,130; --band-ink:#3b2630; --band-text:#fff8fb;
  --grid:linear-gradient(rgba(255,79,158,.14) 1px, transparent 1px) 0 0 / 30px 30px, linear-gradient(90deg, rgba(255,79,158,.14) 1px, transparent 1px) 0 0 / 30px 30px;
@@ -3593,97 +3593,103 @@ h1, h2, h3, .mtitle{font-weight:400}
 html body li.post .nick a, html body .al-pc-name a, html body h2, html body h3{text-shadow:none}
 
 /* =====================================================================
-   LA BARRA DELLE APPLICAZIONI: in basso, come sul desktop del 2002.
-   A sinistra il pulsante Spyiconic (apre il menu Start), al centro i
-   collegamenti e la ricerca, a destra le icone, chi scrive, l'ora e il tema.
+   IL TELEFONO DI ANGEL: niente barra in alto. Il menu e' un telefono a
+   conchiglia rosa in basso a destra: chiuso mostra l'ora di Velvet City e le
+   novita'; aperto mostra le app (sezioni, messaggi, notifiche, chi scrive,
+   cerca, tema). La barra di ForumFree resta nella pagina, invisibile: le app
+   usano i suoi pulsanti.
    ===================================================================== */
-html.spy-tb body>.menuwrap.Ghost, html.spy-tb body>div.Ghost{display:none!important}
-html.spy-tb body{padding-bottom:58px!important}
-html.spy-tb body .wg-topbar{top:auto!important; bottom:0!important; height:54px!important; padding:0 10px 0 8px!important; gap:6px!important; background:var(--task)!important; border-top:1px solid rgba(255,255,255,.18)!important; border-bottom:0!important; box-shadow:0 -1px 0 rgba(0,0,0,.35), 0 -14px 34px rgba(var(--shade-rgb),.45)!important; z-index:9990!important}
-html.spy-tb.wg-light body .wg-topbar{border-top:1px solid #fff!important; box-shadow:0 -1px 0 rgba(255,79,158,.35), 0 -10px 30px rgba(180,90,130,.18)!important}
-html.spy-tb body .wg-topbar::before{content:''!important; position:absolute; left:0; right:0; top:-3px; bottom:auto!important; height:3px; background:linear-gradient(90deg, #ff5aa5, #ffb3d6 30%, #7cc7ff 60%, #ffe58a 85%, #ff5aa5)!important; box-shadow:0 0 10px rgba(255,90,165,.45); opacity:.9; clip-path:none!important; filter:none!important; pointer-events:none}
-html.spy-tb body .wg-topbar::after{content:none!important}
-/* il pulsante Start: una pillola rosa lucida con le ali */
-.al-brand{position:relative; gap:8px!important; margin:0 6px 0 0!important; padding:0 18px 0 10px!important; height:40px; align-items:center!important; border-radius:22px 999px 999px 22px; background:linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 50%), linear-gradient(180deg, #ff8cc6, #ff4f9e 55%, #e0237f)!important; box-shadow:inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 6px rgba(150,10,70,.35), 0 2px 8px rgba(255,79,158,.45)!important; text-decoration:none!important; cursor:pointer}
-.al-brand:hover, html.spy-start .al-brand{filter:brightness(1.06) saturate(1.1); box-shadow:inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 6px rgba(150,10,70,.35), 0 0 0 3px rgba(255,79,158,.25), 0 0 18px rgba(255,79,158,.6)!important}
-html.spy-start .al-brand{background:linear-gradient(180deg, rgba(0,0,0,.08), rgba(255,255,255,.15)), linear-gradient(180deg, #e0237f, #ff4f9e)!important}
-.al-brand-plate{display:none!important}
-.sp-emblem{display:inline-flex; width:34px; height:22px; flex:0 0 auto; filter:drop-shadow(0 1px 0 rgba(150,10,70,.5))}
-.sp-emblem svg{width:100%; height:100%; overflow:visible}
-.sp-emblem .e-halo{fill:none; stroke:#fff6c2; stroke-width:1.8}
-.sp-emblem .e-w{fill:rgba(255,255,255,.35); stroke:#fff; stroke-width:1.3; stroke-linejoin:round}
-.sp-emblem .e-v{fill:none; stroke:#fff; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
-.al-brand:hover .sp-emblem .e-halo{animation:spy-halo 1.2s ease-in-out infinite}
-@keyframes spy-halo{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-.al-brand-name{position:relative; display:flex!important; align-items:center; padding:0!important; background:none!important; box-shadow:none!important; text-transform:none!important}
-.al-brand-name::before{content:none!important}
-.sp-word{display:inline-block; transform:skewX(-8deg); font:900 16px/1 var(--f-display); letter-spacing:-.01em; text-transform:uppercase; color:#fff; text-shadow:0 1px 0 rgba(150,10,70,.6), 0 0 10px rgba(255,255,255,.35)}
-.al-brand-name small{display:none!important}
-/* i pulsanti della barra: tasti lucidi */
-.wg-topbar ul.right>li.wg-nav>a, .wg-topbar ul.left>li>a{font:700 10px/1 var(--f-mono)!important; letter-spacing:.12em!important; text-transform:uppercase!important; color:var(--soft)!important}
-html.spy-tb .wg-topbar ul.right>li.wg-nav>a{height:38px!important; margin:0 2px!important; padding:0 14px!important; border-radius:10px!important; background:linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.02))!important; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)!important}
-html.spy-tb.wg-light .wg-topbar ul.right>li.wg-nav>a{background:linear-gradient(180deg, #ffffff, #fff0f7)!important; box-shadow:inset 0 0 0 1px #f2c9da, 0 1px 2px rgba(180,90,130,.15)!important; color:var(--text)!important}
-.wg-topbar ul.right>li.wg-nav>a::after{content:none!important}
-.wg-topbar ul.right>li.wg-nav>a:hover{color:var(--text-strong)!important; box-shadow:inset 0 0 0 1px rgba(var(--acc-rgb),.6), 0 0 10px rgba(var(--acc-rgb),.25)!important}
-.wg-topbar .wg-ico svg, .wg-topbar svg{stroke-width:1.7}
-.wg-topbar .menuwrap li.menu>a:hover svg, .wg-topbar .menuwrap li.icon>a:hover svg{filter:drop-shadow(0 0 5px rgba(var(--acc-rgb),.6)); color:var(--gold-text)}
-html.wg-light .wg-topbar .menuwrap li>a, html.wg-light .wg-topbar .menuwrap li>a .wg-ico{color:#8a4a68!important}
-/* la finestra aperta: il nome della pagina, come un programma nella barra */
-.sp-task-win{display:flex; align-items:center; gap:8px; max-width:230px; height:38px; margin:0 6px; padding:0 14px 0 10px; border-radius:10px; background:linear-gradient(180deg, rgba(0,0,0,.18), rgba(255,255,255,.05)); box-shadow:inset 0 1px 3px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.08); font:700 10px/1 var(--f-mono); letter-spacing:.06em; color:var(--text-strong); white-space:nowrap; overflow:hidden}
-html.wg-light .sp-task-win{background:linear-gradient(180deg, #ffe3ef, #fff5f9); box-shadow:inset 0 1px 3px rgba(216,30,117,.2), inset 0 0 0 1px #f2c9da; color:var(--text-strong)}
-.sp-task-win i{flex:0 0 auto; width:16px; height:12px; border-radius:3px; background:var(--bar); box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
-.sp-task-win span{overflow:hidden; text-overflow:ellipsis}
-@media (max-width:1180px){.sp-task-win{display:none}}
-/* l'orologio nella zona delle notifiche */
-.sp-tray-clock{display:flex; flex-direction:column; align-items:center; justify-content:center; height:38px; margin:0 4px; padding:0 12px; border-radius:10px; box-shadow:inset 0 1px 3px rgba(0,0,0,.3), inset 0 0 0 1px rgba(255,255,255,.06); background:rgba(0,0,0,.14); cursor:default; list-style:none}
-html.wg-light .sp-tray-clock{background:#fff4f9; box-shadow:inset 0 1px 3px rgba(216,30,117,.18), inset 0 0 0 1px #f2c9da}
-.sp-tray-clock b{font:700 12.5px/1 var(--f-mono); color:var(--text-strong)}
-.sp-tray-clock small{margin-top:3px; font:400 6.5px/1 var(--f-pixel); letter-spacing:.06em; text-transform:uppercase; color:var(--gold-text)}
-/* chi scrive: si apre verso l'alto */
-html.spy-tb .olf-who-pop{top:auto!important; bottom:calc(100% + 12px)!important}
-html.spy-tb .wg-topbar li.menu>ul, html.spy-tb .wg-topbar .ff-dropdown, html.spy-tb .wg-topbar [class*="dropdown"]{top:auto!important; bottom:calc(100% + 8px)!important}
-/* Copertura / Missione: gli occhiali da sole */
-.wg-topbar .al-theme button{border-radius:12px!important; border-color:transparent!important; color:var(--soft)!important; background:var(--brass)!important; color:#fff!important; box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 2px 6px rgba(255,79,158,.35)!important}
-.wg-topbar .al-theme button:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 0 0 3px rgba(var(--acc-rgb),.2), 0 0 14px rgba(var(--acc-rgb),.45)!important}
-.spy-shades{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
-.spy-shades .sh-l{fill:#2a0a1a; fill-opacity:.9; stroke:#2a0a1a}
-.spy-shades .sh-f{stroke:#2a0a1a}
-.spy-shades .sh-g{stroke:#fff; opacity:.9}
-.spy-shades .sh-s{opacity:0}
-html.wg-light .spy-shades .sh-l{fill:#fff; fill-opacity:.35; stroke:#fff}
-html.wg-light .spy-shades .sh-f{stroke:#fff}
-html.wg-light .spy-shades .sh-g{opacity:0}
-html.wg-light .spy-shades .sh-s{opacity:1; stroke:#fff6c2}
-/* il cambio di tema si apre come un obiettivo */
-::view-transition-old(root), ::view-transition-new(root){animation:none; mix-blend-mode:normal}
-html.spy-vt::view-transition-new(root){animation:spy-reveal .7s cubic-bezier(.6,.05,.3,1) both}
-@keyframes spy-reveal{from{clip-path:circle(0 at var(--spy-x) var(--spy-y))}to{clip-path:circle(var(--spy-r) at var(--spy-x) var(--spy-y))}}
-
-/* ---------- il menu Start ---------- */
-#sp-start{position:fixed; left:8px; bottom:62px; z-index:9995; display:grid; grid-template-columns:44px minmax(0,1fr); width:min(560px, calc(100vw - 16px)); max-height:calc(100vh - 80px); overflow:hidden; border:1px solid var(--line3); border-radius:18px 18px 18px 6px; background:var(--panel); box-shadow:0 0 0 4px rgba(255,255,255,.08), 0 0 0 5px rgba(var(--acc-rgb),.35), 0 30px 70px rgba(var(--shade-rgb),.55); transform-origin:0 100%; transform:translateY(10px) scale(.96); opacity:0; pointer-events:none; transition:opacity .2s, transform .25s cubic-bezier(.2,.9,.25,1.1)}
-html.wg-light #sp-start{box-shadow:0 0 0 4px #fff, 0 0 0 5px #f2c9da, 0 26px 60px rgba(180,90,130,.25)}
-html.spy-start #sp-start{opacity:1; transform:none; pointer-events:auto}
-.sp-st-side{display:flex; align-items:flex-end; justify-content:center; padding:16px 0; background:linear-gradient(0deg, #ff4f9e, #ff9ccd 50%, #7cc7ff)}
-.sp-st-side b{writing-mode:vertical-rl; transform:rotate(180deg); font:900 20px/1 var(--f-display); letter-spacing:-.01em; text-transform:uppercase; color:#fff; text-shadow:0 1px 0 rgba(150,10,70,.5)}
-.sp-st-side b span{font:400 9px/1 var(--f-pixel); letter-spacing:.14em; margin-top:10px; opacity:.85}
-.sp-st-main{min-width:0; max-height:calc(100vh - 82px); overflow:auto; padding:14px 14px 10px}
-.sp-st-head{display:flex; align-items:center; gap:12px; margin:0 0 12px; padding:0 4px 12px; border-bottom:1px dashed var(--line3)}
-.sp-st-head .sp-st-av{width:40px; height:40px; border-radius:12px; overflow:hidden; background:var(--panel3); box-shadow:0 0 0 2px var(--panel), 0 0 0 3px var(--gold)}
-.sp-st-head .sp-st-av img{width:100%; height:100%; object-fit:cover}
-.sp-st-head b{display:block; font:800 15px/1.1 var(--f-display); color:var(--text-strong)}
-.sp-st-head small{display:block; margin-top:3px; font:400 8px/1 var(--f-pixel); letter-spacing:.06em; text-transform:uppercase; color:var(--gold-text)}
-.sp-st-cols{display:grid; grid-template-columns:1fr 1fr; gap:4px 12px}
-.sp-st-g{margin:0 0 8px}
-.sp-st-g>p{margin:6px 6px 4px; font:400 8px/1 var(--f-pixel); letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
-.sp-st-g a{display:flex; align-items:center; gap:10px; padding:7px 8px; border-radius:10px; font:600 13.5px/1.2 var(--f-text); color:var(--text)!important; text-decoration:none!important}
-.sp-st-g a:hover, .sp-st-g a:focus{background:var(--brass); color:#fff!important; outline:0}
-.sp-st-g a i{display:grid; place-items:center; flex:0 0 26px; width:26px; height:26px; border-radius:8px; background:var(--panel3); box-shadow:inset 0 0 0 1px var(--line2); color:var(--gold-text)}
-.sp-st-g a:hover i{background:rgba(255,255,255,.25); color:#fff}
-.sp-st-g a i svg{width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
-.sp-st-g a i.is-pin{width:12px; height:12px; flex-basis:26px; background:none; box-shadow:none}
-.sp-st-g a i.is-pin::before{content:''; width:10px; height:10px; border-radius:50%; background:var(--gold); box-shadow:0 0 8px rgba(var(--acc-rgb),.7)}
-.sp-st-foot{display:flex; justify-content:space-between; gap:8px; margin:6px 0 0; padding:10px 4px 2px; border-top:1px dashed var(--line3); font:400 9.5px/1.3 var(--f-mono); color:var(--faint)}
-@media (max-width:560px){.sp-st-cols{grid-template-columns:1fr}}
+html.spy-ph body .wg-topbar{visibility:hidden!important; pointer-events:none!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important; filter:none!important; transform:none!important}
+html.spy-ph body>.menuwrap.Ghost, html.spy-ph body>div.Ghost{display:none!important}
+html.spy-ph .olf-who-pop{visibility:visible!important; pointer-events:auto!important; position:fixed!important; top:auto!important; left:auto!important; right:24px!important; bottom:24px!important; z-index:99995!important; max-height:calc(100vh - 48px); overflow:auto}
+html.spy-ph .al-rail{top:50%!important}
+/* chiuso: il telefono a conchiglia */
+#sp-flip{position:fixed; right:22px; bottom:20px; z-index:99980; display:block; width:74px; height:128px; padding:0; border:0; background:none; cursor:pointer; filter:drop-shadow(0 14px 16px rgba(var(--shade-rgb),.45)); transform:rotate(-6deg); transition:transform .35s cubic-bezier(.2,.9,.25,1.2)}
+#sp-flip:hover, #sp-flip:focus-visible{transform:rotate(0) translateY(-4px) scale(1.04); outline:0}
+html.spy-phone-open #sp-flip{transform:rotate(0) scale(.6); opacity:0; pointer-events:none}
+.sp-fl-ant{position:absolute; right:12px; top:-14px; width:7px; height:20px; border-radius:4px 4px 2px 2px; background:linear-gradient(90deg,#c9b8c2,#fff,#b8a6b0)}
+.sp-fl-ant::before{content:''; position:absolute; left:-1px; top:-5px; width:9px; height:9px; border-radius:50%; background:#ff4f9e; box-shadow:0 0 8px #ff4f9e}
+.sp-fl-body{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; padding:12px 9px 10px; border-radius:22px 22px 26px 26px; background:linear-gradient(105deg, rgba(255,255,255,.6) 0%, rgba(255,255,255,0) 28%), linear-gradient(180deg,#ffd3ea,#ff9ccd 55%,#f06aae); box-shadow:inset 0 0 0 1px rgba(255,255,255,.7), inset 0 -5px 10px rgba(160,20,90,.35), inset 0 -40px 0 -38px rgba(160,20,90,.25)}
+.sp-fl-cam{width:8px; height:8px; border-radius:50%; background:radial-gradient(circle at 35% 35%, #7fa8c9, #1c2c3d 70%); box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+.sp-fl-scr{display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; height:46px; margin-top:7px; border-radius:10px; background:linear-gradient(180deg,#1f1420,#2c1a28); box-shadow:inset 0 0 0 2px #7a3a5c, inset 0 0 14px rgba(255,90,165,.35)}
+.sp-fl-scr b{font:700 13px/1 var(--f-mono); color:#ffd6ec; text-shadow:0 0 6px rgba(255,90,165,.8)}
+.sp-fl-scr small{margin-top:4px; font:400 5.5px/1 var(--f-pixel); letter-spacing:.06em; text-transform:uppercase; color:#7cc7ff}
+.sp-fl-logo{margin-top:auto; font:900 9px/1 var(--f-display); letter-spacing:.06em; color:#fff; text-shadow:0 1px 0 rgba(160,20,90,.5)}
+.sp-fl-n{position:absolute; top:-6px; left:-8px; display:grid; place-items:center; min-width:22px; height:22px; padding:0 5px; border-radius:999px; background:#ff2f6d; box-shadow:0 0 0 2px #fff, 0 0 12px rgba(255,47,109,.8); font:700 11px/1 var(--f-mono); font-style:normal; color:#fff}
+.sp-fl-n[hidden]{display:none}
+.sp-fl-charm{position:absolute; left:-14px; bottom:22px; width:20px; height:40px; pointer-events:none}
+.sp-fl-charm::before{content:''; position:absolute; right:2px; top:0; width:1px; height:22px; background:rgba(160,120,140,.7); transform:rotate(18deg); transform-origin:top}
+.sp-fl-charm::after{content:'\2665'; position:absolute; left:0; top:18px; font:400 18px/1 var(--f-text); color:#ff4f9e; text-shadow:0 0 6px rgba(255,79,158,.7), 0 1px 0 #fff; animation:spy-swing 3s ease-in-out infinite; transform-origin:60% -16px}
+@keyframes spy-swing{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+#sp-flip.is-ringing{animation:spy-buzz 2.6s ease-in-out infinite}
+@keyframes spy-buzz{0%,70%,100%{transform:rotate(-6deg)}74%,82%,90%{transform:rotate(-10deg) translateX(-1px)}78%,86%,94%{transform:rotate(-2deg) translateX(1px)}}
+@media (prefers-reduced-motion:reduce){#sp-flip.is-ringing, .sp-fl-charm::after{animation:none}}
+/* aperto: il telefono con le app */
+#sp-phone{position:fixed; right:22px; bottom:20px; z-index:99985; width:330px; max-width:calc(100vw - 24px); transform-origin:100% 100%; animation:spy-open .42s cubic-bezier(.2,.9,.25,1.15) both}
+#sp-phone[hidden]{display:none}
+@keyframes spy-open{0%{opacity:0; transform:translateY(30px) scale(.4) rotate(-6deg)}100%{opacity:1; transform:none}}
+@media (prefers-reduced-motion:reduce){#sp-phone{animation:none}}
+.sp-p2{position:relative; display:flex; flex-direction:column; filter:drop-shadow(0 26px 40px rgba(var(--shade-rgb),.5))}
+.sp-p2-top, .sp-p2-bot{position:relative; background:linear-gradient(105deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 26%), linear-gradient(180deg,#ffd6ea,#ff9ccd 55%,#f472b6); box-shadow:inset 0 0 0 1px rgba(255,255,255,.7), inset 0 -6px 12px rgba(160,20,90,.3)}
+.sp-p2-top{padding:26px 14px 16px; border-radius:38px 38px 16px 16px}
+.sp-p2-ear{position:absolute; left:50%; top:10px; width:54px; height:6px; margin-left:-27px; border-radius:4px; background:rgba(120,20,70,.35); box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
+.sp-p2-scr{position:relative; height:min(430px, calc(100vh - 230px)); overflow:auto; border-radius:16px; padding:0 12px 14px; background:var(--panel); box-shadow:inset 0 0 0 3px #7a3a5c, inset 0 0 0 4px rgba(255,255,255,.3), inset 0 0 24px rgba(0,0,0,.12); scrollbar-width:thin}
+html.wg-light .sp-p2-scr{background:linear-gradient(180deg,#fffafc,#ffeef6); box-shadow:inset 0 0 0 3px #e46aa6, inset 0 0 0 4px rgba(255,255,255,.6)}
+.sp-p2-scr::after{content:''; position:sticky; display:block; bottom:-14px; height:0}
+.sp-p2-st{position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:8px; margin:0 -12px 10px; padding:9px 14px 7px; background:var(--bar); border-radius:13px 13px 0 0; font:400 8px/1 var(--f-pixel); letter-spacing:.06em; color:var(--bar-text)}
+.sp-p2-st b{font-weight:400; text-transform:uppercase}
+.sp-p2-time{margin-left:auto; font:700 11px/1 var(--f-mono)}
+.sp-p2-sig{display:inline-flex; align-items:flex-end; gap:2px; height:10px}
+.sp-p2-sig i{width:3px; border-radius:1px; background:currentColor}
+.sp-p2-sig i:nth-child(1){height:3px}.sp-p2-sig i:nth-child(2){height:5px}.sp-p2-sig i:nth-child(3){height:7px}.sp-p2-sig i:nth-child(4){height:10px}
+.sp-p2-bat{position:relative; width:18px; height:9px; border:1.5px solid currentColor; border-radius:2px}
+.sp-p2-bat i{position:absolute; left:1px; top:1px; bottom:1px; width:70%; background:#6ee7b7}
+.sp-p2-bat::after{content:''; position:absolute; right:-4px; top:2px; width:2px; height:3px; background:currentColor}
+.sp-p2-me{display:flex; align-items:center; gap:10px; margin:0 0 12px; padding:8px 10px; border-radius:14px; background:var(--panel2); box-shadow:inset 0 0 0 1px var(--line2)}
+.sp-p2-av{flex:0 0 38px; width:38px; height:38px; overflow:hidden; border-radius:12px; background:var(--panel3); box-shadow:0 0 0 2px var(--panel), 0 0 0 3px var(--gold)}
+.sp-p2-av img{width:100%; height:100%; object-fit:cover}
+.sp-p2-me b{display:block; font:800 14px/1.1 var(--f-display); color:var(--text-strong)}
+.sp-p2-who{margin-top:4px; padding:0; border:0; background:none; font:700 9.5px/1 var(--f-mono); letter-spacing:.06em; color:var(--gold-text); cursor:pointer}
+.sp-apps{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px 6px}
+.sp-app{display:flex; flex-direction:column; align-items:center; gap:6px; padding:2px 0; border-radius:12px; text-decoration:none!important; color:var(--text)!important; outline:0}
+.sp-app i{position:relative; display:grid; place-items:center; width:48px; height:48px; border-radius:15px; background:linear-gradient(180deg, rgba(255,255,255,.75) 0%, rgba(255,255,255,0) 52%), var(--ag, linear-gradient(160deg,#ffb3d6,#ff4f9e)); box-shadow:inset 0 0 0 1px rgba(255,255,255,.6), inset 0 -3px 6px rgba(0,0,0,.12), 0 3px 8px rgba(var(--shade-rgb),.22); color:#fff; transition:transform .2s}
+.sp-app i svg{width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 0 rgba(0,0,0,.2))}
+.sp-app:hover i, .sp-app:focus-visible i{transform:translateY(-2px) scale(1.06); box-shadow:inset 0 0 0 1px rgba(255,255,255,.6), 0 0 0 3px rgba(var(--acc-rgb),.25), 0 6px 14px rgba(var(--shade-rgb),.3)}
+.sp-app span{font:400 7.5px/1.2 var(--f-pixel); letter-spacing:.02em; text-transform:uppercase; text-align:center; color:var(--text)}
+.sp-app-n{position:absolute; top:-5px; right:-5px; display:grid; place-items:center; min-width:18px; height:18px; padding:0 4px; border-radius:999px; background:#ff2f6d; box-shadow:0 0 0 2px var(--panel); font:700 9.5px/1 var(--f-mono); font-style:normal; color:#fff}
+.sp-app-n[hidden]{display:none}
+.sp-app-home i, .sp-app-tema i{--ag:linear-gradient(160deg,#ff9ccd,#ff4f9e)}
+.sp-app-bacheca i, .sp-app-notifiche i{--ag:linear-gradient(160deg,#ffe58a,#ffb547)}
+.sp-app-manuale i, .sp-app-utenti i{--ag:linear-gradient(160deg,#b8ecd7,#43c79b)}
+.sp-app-schedario i, .sp-app-account i{--ag:linear-gradient(160deg,#d8ccff,#9b85f0)}
+.sp-app-linea i, .sp-app-cerca i{--ag:linear-gradient(160deg,#bfe6ff,#4aa8ef)}
+.sp-app-msg i, .sp-app-identita i{--ag:linear-gradient(160deg,#ffc2d6,#ff5c8a)}
+.sp-app-disc i, .sp-app-ff i{--ag:linear-gradient(160deg,#e3e6ec,#9aa3b5)}
+.sp-app-city i{--ag:linear-gradient(160deg,#ffb3d6,#e0237f)}
+.sp-app-mondo i{--ag:linear-gradient(160deg,#a6e3ff,#2f96e6)}
+.sp-app-fuori i, .sp-app-admin i{--ag:linear-gradient(160deg,#ffd8a8,#ff8a4c)}
+.sp-app-turno i{--ag:linear-gradient(160deg,#c9f2a8,#6cc24a)}
+.sp-pv[hidden]{display:none!important}
+.sp-pv-h{display:flex; align-items:center; gap:10px; margin:0 0 10px}
+.sp-pv-h button{width:28px; height:28px; border:0; border-radius:9px; background:var(--panel3); color:var(--gold-text); font:400 12px/1 var(--f-text); cursor:pointer}
+.sp-pv-h b{font:800 15px/1 var(--f-display); text-transform:uppercase; color:var(--text-strong)}
+.sp-pv ul{display:flex; flex-direction:column; gap:6px; margin:0; padding:0; list-style:none}
+.sp-pv li{margin:0}
+.sp-pv li a{display:grid; grid-template-columns:52px minmax(0,1fr); gap:10px; align-items:center; padding:6px; border-radius:12px; background:var(--panel2); box-shadow:inset 0 0 0 1px var(--line2); color:var(--text)!important; text-decoration:none!important}
+.sp-pv li a:hover, .sp-pv li a:focus-visible{box-shadow:inset 0 0 0 1px var(--gold), 0 0 12px rgba(var(--acc-rgb),.25); outline:0}
+.sp-pv-img{height:40px; border-radius:9px; background:var(--panel3) center / cover no-repeat; filter:var(--photo)}
+.sp-pv li a:hover .sp-pv-img{filter:var(--photo-on)}
+.sp-pv li b{display:block; font:700 13px/1.15 var(--f-text); color:var(--text-strong)}
+.sp-pv li small{display:block; margin-top:2px; font:italic 400 12px/1.25 var(--f-quote); color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sp-p2-hinge{display:block; height:16px; margin:-2px 26px; border-radius:8px; background:linear-gradient(180deg,#fff,#e2d4dc 40%,#a3909c 60%,#efe6ec); box-shadow:0 2px 4px rgba(0,0,0,.3); position:relative; z-index:1}
+.sp-p2-bot{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px; padding:16px 18px 18px; border-radius:14px 14px 42px 42px}
+.sp-p2-k{display:flex; flex-direction:column; align-items:center; gap:3px; padding:8px 0; border:0; border-radius:14px; background:linear-gradient(180deg,#fff,#ffd6ea); box-shadow:0 2px 0 rgba(160,20,90,.35), inset 0 0 0 1px rgba(255,255,255,.8); font:400 14px/1 var(--f-text); color:#b3155f; cursor:pointer}
+.sp-p2-k small{font:400 6.5px/1 var(--f-pixel); letter-spacing:.04em; text-transform:uppercase}
+.sp-p2-ok{width:58px; height:58px; border:0; border-radius:50%; background:radial-gradient(circle at 40% 35%, #fff, #ffd6ea 60%, #ff9ccd); box-shadow:0 3px 0 rgba(160,20,90,.4), inset 0 0 0 2px rgba(255,255,255,.9), 0 0 0 5px rgba(255,255,255,.35); font:900 14px/1 var(--f-display); color:#b3155f; cursor:pointer}
+.sp-p2-k:active, .sp-p2-ok:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(160,20,90,.35)}
+.sp-p2-pad{grid-column:1 / -1; display:grid; grid-template-columns:repeat(9,1fr); gap:5px; margin-top:4px}
+.sp-p2-pad i{height:7px; border-radius:4px; background:rgba(255,255,255,.6); box-shadow:0 1px 0 rgba(160,20,90,.3)}
+@media (max-height:640px){.sp-p2-pad{display:none}.sp-p2-top{padding-top:20px}}
 
 /* ---------- Identita' (sinistra) e scorciatoie (destra) ---------- */
 html body .al-side-tab{background:var(--panel)!important; border:1px solid var(--line3)!important; border-left:0!important; border-radius:0 16px 16px 0!important; box-shadow:6px 8px 24px rgba(var(--shade-rgb),.3)!important}
@@ -3697,7 +3703,6 @@ html body .al-rail-btn span{font:700 10px/1 var(--f-mono)!important; color:inher
 html body .al-rail-btn:hover, html body .al-rail-btn.on, html body .al-rail-btn.is-on{background:rgba(var(--acc-rgb),.14)!important; color:var(--text-strong)!important; box-shadow:inset 0 0 0 1px rgba(var(--acc-rgb),.55)!important}
 html body .al-rail-btn.al-rail-home{background:var(--brass)!important; color:#fff!important}
 html body .al-rail-btn svg{stroke-width:1.7}
-html.spy-tb body .al-rail{bottom:auto!important}
 
 /* ---------- testata delle pagine interne: lo skyline rosa sull'acqua ---------- */
 .container>.header, h1.header.wg-hero{position:relative; height:210px!important; margin:0 -16px!important; background:#141012 var(--hdr-photo) center 60% / cover no-repeat!important; border-bottom:0!important; isolation:isolate; overflow:hidden}
@@ -3778,8 +3783,8 @@ html.wg-light .board>li.skin_tbl{box-shadow:0 14px 40px rgba(200,90,140,.12)!imp
 .board .mtitle a{color:inherit!important}
 .board .mtitle::before{content:none!important}
 .board .mtitle::after{position:static!important; transform:none!important; margin:0!important; white-space:nowrap; font:italic 400 16px/1.2 var(--f-quote)!important; letter-spacing:0!important; text-transform:none!important; color:var(--gold-text)!important}
-html.wg-light .board .mtitle{color:#fff!important; text-shadow:0 1px 0 rgba(30,110,170,.55), 0 0 12px rgba(255,255,255,.4)!important}
-html.wg-light .board .mtitle::after{color:#fff!important; opacity:.95; text-shadow:0 1px 0 rgba(30,110,170,.45)}
+html.wg-light .board .mtitle{color:#fff!important; text-shadow:0 1px 0 rgba(20,90,150,.75), 0 0 10px rgba(20,90,150,.3)!important}
+html.wg-light .board .mtitle::after{color:#103457!important; text-shadow:0 1px 0 rgba(255,255,255,.5)}
 html.wg-light .board .mback_center{border-bottom-color:#8ecdfb!important}
 .board>li.skin_tbl:hover .mtitle{transform:none}
 .board>li.skin_tbl .big_list{padding:18px!important}
@@ -3967,6 +3972,33 @@ html .al-kick, html.wg-light .al-kick{display:inline-block!important; padding:5p
 .olf-chi-c.is-on, .olf-chi-c[aria-pressed="true"], .olf-chi-c.on{border-color:var(--gold)!important; box-shadow:0 0 0 3px rgba(var(--acc-rgb),.15), 0 0 14px rgba(var(--acc-rgb),.3)!important}
 .olf-chi-pic img{filter:none}
 
+/* ---------- testo dei post: leggibile, in Manrope (il motore lo voleva in corsivo da libro) ---------- */
+#topic .post .color, #topic .post.al-post .color{font-family:var(--f-text)!important; font-size:15.5px!important; line-height:1.8!important}
+#topic .post .color b, #topic .post .color strong{font-weight:800; color:var(--text-strong)}
+.post .color{color:var(--text)}
+/* ---------- fuori gioco: l'account e' una polaroid con il nastro washi ---------- */
+.al3-ac-pic{padding:8px 8px 26px!important; border:0!important; border-radius:3px; background:#fff!important; box-shadow:0 10px 22px rgba(var(--shade-rgb),.35), 0 0 0 1px rgba(0,0,0,.06)!important; transform:rotate(-2.5deg); transition:transform .4s}
+li.post:hover .al3-ac-pic{transform:rotate(0)}
+.al3-ac-pic::before{content:''!important; top:-9px!important; left:50%!important; width:64px!important; height:18px!important; margin-left:-32px; border:0!important; background:repeating-linear-gradient(45deg, rgba(255,143,191,.75) 0 6px, rgba(255,214,234,.75) 6px 12px)!important; transform:rotate(-4deg); box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.al3-ac-pic::after{content:'\2665'!important; right:6px!important; bottom:4px!important; width:auto!important; height:auto!important; border:0!important; font:400 14px/1 var(--f-text); color:#ff4f9e}
+.al3-ac-pic img{border-radius:2px}
+.al3-ac-pic span{background:var(--panel3)!important; color:var(--gold)!important; font-family:var(--f-display)!important; font-weight:900!important}
+.al3-ac-nick{font:800 19px/1.1 var(--f-display)!important; letter-spacing:-.01em; text-shadow:none!important}
+.al3-ac-nick::first-letter{color:inherit!important}
+.al3-ac-grp{border-radius:999px!important; font:700 8.5px/1.4 var(--f-mono)!important; letter-spacing:.14em!important}
+.al3-ac-grp.is-staff{border-color:transparent!important; background:var(--brass)!important; color:#fff!important}
+.al3-ac-facts>div{border-radius:10px!important; border-left:1px solid var(--line2)!important}
+.al3-ac-facts b{font:800 13px/1 var(--f-display)!important}
+.al3-ac-facts span{font:400 7.5px/1 var(--f-pixel)!important; letter-spacing:.06em!important}
+
+/* Copertura: testi piu' scuri */
+html.wg-light .wg-card .wg-card-desc{color:var(--muted)!important}
+html.wg-light .wg-card .wg-last-empty{color:var(--faint)!important}
+html.wg-light #topic .post .title2, html.wg-light #topic li.post .title2, html.wg-light #topic li.post .title2 a{color:#103457!important}
+html.wg-light .olf-chips span{color:var(--muted)}
+html.wg-light .sp-at>span em, html.wg-light .sp-meter>span{color:var(--muted)}
+html.wg-light :is(#forum, #search) .wg-trow .desc{color:var(--muted)!important}
+
 /* =====================================================================
    SPYICONIC - il dossier: un fascicolo riservato di ANGEL.
    Il tesserino con l'ologramma, i dati della copertura, il Protocollo Angel,
@@ -3980,11 +4012,11 @@ li.post.al3-is-sheet td.right{width:auto!important}
 .sp-ds, .sp-ds *{text-align:left}
 /* la copertina */
 .sp-ds .ex-ds-cover{position:relative; display:grid; grid-template-columns:280px minmax(0,1fr); gap:46px; padding:44px 42px 38px; overflow:hidden; isolation:isolate; border:1px solid var(--line3); border-radius:18px; background:radial-gradient(ellipse 60% 80% at 100% 0, color-mix(in srgb, var(--vc) 16%, transparent), transparent 70%), linear-gradient(180deg, rgba(255,255,255,.03), transparent), var(--panel)}
-.sp-ds .ex-ds-cover::before{content:'RISERVATO'; position:absolute; z-index:-1; right:-30px; top:40px; transform:rotate(14deg); padding:8px 40px; border:3px solid rgba(var(--acc-rgb),.28); border-radius:8px; font:900 34px/1 var(--f-display); letter-spacing:.12em; color:rgba(var(--acc-rgb),.2)}
+.sp-ds .ex-ds-cover::before{content:'RISERVATO'!important; position:absolute; z-index:-1; inset:auto!important; right:-30px!important; top:40px!important; width:auto!important; height:auto!important; transform:rotate(14deg); padding:8px 40px!important; margin:0!important; border:3px solid rgba(var(--acc-rgb),.28)!important; border-radius:8px!important; background:none!important; box-shadow:none!important; font:900 34px/1 var(--f-display)!important; letter-spacing:.12em; color:rgba(var(--acc-rgb),.2)!important}
 .sp-ds .ex-ds-cover::after{content:''; position:absolute; z-index:-1; inset:0; background:var(--grid); -webkit-mask:linear-gradient(100deg, transparent 35%, #000 100%); mask:linear-gradient(100deg, transparent 35%, #000 100%); opacity:.8}
 /* il tesserino */
 .sp-ds .ex-ds-pic.sp-badge{position:relative; margin:18px 0 0; padding:16px 16px 14px; aspect-ratio:auto; overflow:visible; align-self:start; border-radius:20px; background:linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.02) 40%), linear-gradient(180deg, color-mix(in srgb, var(--vc) 22%, #1c1427), #171215); box-shadow:0 0 0 1px rgba(255,255,255,.18), 0 0 0 5px rgba(var(--shade-rgb),.4), 0 0 0 6px color-mix(in srgb, var(--vc) 55%, transparent), 0 30px 60px rgba(var(--shade-rgb),.5), 0 0 40px color-mix(in srgb, var(--vc) 25%, transparent); transform:rotate(-2deg); transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-html.wg-light .sp-ds .ex-ds-pic.sp-badge{background:linear-gradient(160deg, rgba(255,255,255,.9), rgba(255,255,255,.55) 40%), linear-gradient(180deg, color-mix(in srgb, var(--vc) 18%, #fff), #f4eefb)}
+html.wg-light .sp-ds .ex-ds-pic.sp-badge{background:linear-gradient(160deg, #ffffff, color-mix(in srgb, var(--vc) 14%, #fff) 60%, color-mix(in srgb, var(--vc) 24%, #fff))!important}
 .sp-ds .sp-badge:hover{transform:rotate(0) translateY(-4px)}
 .sp-badge-clip{position:absolute; left:50%; top:-26px; width:22px; height:36px; margin-left:-11px; border-radius:5px 5px 10px 10px; background:var(--chrome); box-shadow:0 3px 8px rgba(0,0,0,.5)}
 .sp-badge-clip::before{content:''; position:absolute; left:50%; top:-60px; width:2px; height:60px; margin-left:-1px; background:linear-gradient(180deg, transparent, var(--vc))}
@@ -4207,6 +4239,12 @@ input[type=text]:focus, input[type=search]:focus, textarea:focus, select:focus{o
 /* ---------- registro e statistiche in fondo alla homepage ---------- */
 .al-registry .al-h2{font-size:30px!important}
 .al-reg-chip{border-radius:999px!important}
+
+.sp-ds .sp-scars{margin:0!important; align-self:stretch}
+.sp-ds .sp-meters.is-big>*{margin:0!important}
+html.wg-light .sp-ds .ex-ds-data dt, html.wg-light .sp-badge-top small, html.wg-light .sp-scars-k{color:var(--muted)}
+html.wg-light .sp-badge-n small{color:color-mix(in srgb, var(--vc) 60%, #000)}
+html.wg-light .sp-ds .ex-ds-alias{color:color-mix(in srgb, var(--vc) 60%, #000)}
 
 /* =====================================================================
    SPYICONIC - homepage: il desktop di ANGEL. Lo skyline rosa, il telefono che
@@ -4480,8 +4518,8 @@ html.wg-light .sp-cn em{color:color-mix(in srgb, var(--vc) 70%, #000)}
 
 /* ---------- Copertura (giorno): il desktop color confetto ---------- */
 html.wg-light .sp-win{box-shadow:var(--win-shadow); border-color:#efc2d6}
-html.wg-light .sp-win-t{text-shadow:0 1px 0 rgba(30,110,170,.5)}
-html.wg-light .sp-win-t .sp-i{color:#fff}
+html.wg-light .sp-win-t{color:#103457; text-shadow:0 1px 0 rgba(255,255,255,.55)}
+html.wg-light .sp-win-t .sp-i{color:#c1105f}
 html.wg-light .sp-win-t b{background:#fff; color:var(--gold-text); text-shadow:none}
 html.wg-light .sp-win-bar{border-bottom-color:#8ecdfb}
 html.wg-light .sp-hero{background:#fde9f1; color:var(--text)}
@@ -4494,10 +4532,17 @@ html.wg-light .sp-word-big::after{-webkit-text-stroke:1.5px rgba(58,163,240,.55)
 html.wg-light .sp-sub{color:var(--gold-text); text-shadow:none}
 html.wg-light .sp-lede{color:var(--soft); text-shadow:none}
 html.wg-light .sp-btn{border-color:#efc2d6; background:rgba(255,255,255,.85); color:var(--gold-text)!important}
-html.wg-light .sp-btn.is-main{color:#fff!important; border-color:#ffc2df; text-shadow:0 1px 0 rgba(150,10,70,.35)}
+html.wg-light .sp-btn.is-main{background:linear-gradient(180deg,#ffc4e1,#ff4f9e 45%,#d1206f 55%,#ff7cbc); color:#fff!important; border-color:#ffc2df; text-shadow:0 1px 0 rgba(150,10,70,.35)}
 html.wg-light .sp-btn.is-ghost{background:none; color:var(--gold-text)!important}
 html.wg-light .sp-ticker{border-top-color:#f2c9da; background:rgba(255,255,255,.88)}
-html.wg-light .sp-tk-w p{color:#8a4a68}
+html.wg-light .sp-tk-w p{color:#5a2a40}
 html.wg-light .sp-ticker>b{color:#fff}
 /* adesivi sparsi sul desktop */
 .sp-hero .sp-stk, .sp-win .sp-stk{z-index:4}
+
+/* Copertura: testi piu' scuri, leggibili sul rosa */
+html.wg-light .sp-ck-d, html.wg-light .sp-al-k, html.wg-light .sp-vl-k, html.wg-light .sp-vl-s, html.wg-light .sp-ck-wx>small{color:var(--muted)}
+html.wg-light .sp-map-k{color:#5a2a40}
+html.wg-light .sp-new .is-none, html.wg-light .sp-on-l .is-none{color:var(--muted)}
+html.wg-light .sp-cn small{color:var(--muted)}
+html.wg-light .sp-note{color:#5a1238}

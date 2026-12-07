@@ -18,8 +18,8 @@
   var H = document.documentElement;
   /* segnale per la base di emergenza in "Colori e stili": la grafica completa e' arrivata */
   H.classList.add('olf-skin', 'spy-skin');
-  /* tema: Copertura (predefinito, chiaro) o Missione (scuro); il menu e' la barra delle applicazioni in basso */
-  H.classList.add('spy-tb');
+  /* tema: Copertura (predefinito, chiaro) o Missione (scuro); il menu e' il telefono a conchiglia in basso a destra */
+  H.classList.add('spy-ph');
   try { if (localStorage.getItem('wg-theme') !== 'dark') H.classList.add('wg-light'); } catch (e) { H.classList.add('wg-light'); }
   /* ingresso riservato: chi non ha un account vede solo il camerino */
   var b = document.body;

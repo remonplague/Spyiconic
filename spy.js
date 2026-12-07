@@ -9046,89 +9046,179 @@ var WG_CONFIG = {
     if (n) n.textContent = Object.keys(seen).length;
   }
 
-  /* ---------- la barra delle applicazioni: menu Start, finestra aperta, orologio ---------- */
-  var START = [
-    ["Agenzia", [["Home", "/", "halo"], ["Bacheca", "/?f=65110566", "bell"], ["Presentazioni", "/?f=65110567", "lips"], ["Alleanze", "/?f=65110568", "link"], ["Il Manuale", "/?f=65123370", "book"]]],
-    ["Archivio agenti", [["Schedario", "/?f=65123371", "file"], ["Dossier approvati", "/?f=65123372", "star"], ["Dossier in revisione", "/?f=65123373", "hourglass"], ["Prestavolti", "/?f=65123374", "mask"], ["Richieste e legami", "/?f=65123375", "phone"]]],
-    ["Velvet City", [["Seraph Mall", "/?f=65123376"], ["The Halo", "/?f=65123377"], ["Mirror District", "/?f=65123378"], ["Neon Harbor", "/?f=65123379"], ["Velvet Heights", "/?f=65123380"], ["Vespera Plaza", "/?f=65123381"], ["Lowline", "/?f=65123382"], ["Vita di copertura", "/?f=65123383"]]],
-    ["Nel mondo", [["Europa", "/?f=65123384"], ["Asia e Oceania", "/?f=65123385"], ["Americhe e resto del mondo", "/?f=65123386"], ["Flashback", "/?f=65123387"]]],
-    ["Fuori servizio", [["Chiacchiere", "/?f=65123388", "star"], ["Giochi e contest", "/?f=65123389", "sparkle"], ["Archivio missioni", "/?f=65123390", "archive"], ["Utenti", "/?act=Members", "users"]]],
+  /* ---------- il menu e' un telefono a conchiglia: chiuso in basso a destra, si apre con tutte le app ---------- */
+  var APPS = [
+    ["home", "Home", "halo", "/"],
+    ["bacheca", "Bacheca", "bell", "/?f=65110566"],
+    ["manuale", "Manuale", "book", "/?f=65123370"],
+    ["schedario", "Schedario", "file", "/?f=65123371"],
+    ["linea", "Linea", "wave", "#linea"],
+    ["msg", "Messaggi", "letter", "#msg"],
+    ["notifiche", "Notifiche", "star", "#notifiche"],
+    ["disc", "Discussioni", "list", "#disc"],
+    ["city", "Velvet City", "pin", "#v-city"],
+    ["mondo", "Nel mondo", "radar", "#v-mondo"],
+    ["fuori", "Fuori servizio", "sparkle", "#v-fuori"],
+    ["turno", "Tocca a te", "hourglass", "#turno"],
+    ["identita", "Identità", "mask", "#identita"],
+    ["utenti", "Utenti", "users", "#utenti"],
+    ["cerca", "Cerca", "target", "#cerca"],
+    ["account", "Account", "key", "#account"],
+    ["tema", "Tema", "sun", "#tema"],
+    ["admin", "Admin", "clock", "#admin"],
+    ["ff", "ForumFree", "link", "#ff"],
   ];
-  function startMenu() {
-    if (q("#sp-start") || B.classList.contains("guest")) return;
-    var bar = q(".wg-topbar"),
-      brand = bar && q(".al-brand", bar);
-    if (!brand) return;
-    var nick = q(".wg-topbar .nick") || q(".menuwrap .nick"),
-      av = q(".wg-topbar .avatar img") || q(".menuwrap .avatar img");
-    function grp(g) {
-      return (
-        '<div class="sp-st-g"><p>' + esc(g[0]) + "</p>" +
-        g[1]
-          .map(function (x) {
-            return '<a href="' + x[1] + '">' + (x[2] ? "<i>" + ico(x[2]) + "</i>" : '<i class="is-pin"></i>') + "<span>" + esc(x[0]) + "</span></a>";
-          })
-          .join("") +
-        "</div>"
-      );
+  var VIEWS = {
+    "v-city": ["Velvet City", [["Seraph Mall", 65123376], ["The Halo", 65123377], ["Mirror District", 65123378], ["Neon Harbor", 65123379], ["Velvet Heights", 65123380], ["Vespera Plaza", 65123381], ["Lowline", 65123382], ["Vita di copertura", 65123383]]],
+    "v-mondo": ["Nel mondo", [["Europa", 65123384], ["Asia e Oceania", 65123385], ["Americhe e resto del mondo", 65123386], ["Flashback", 65123387]]],
+    "v-fuori": ["Fuori servizio", [["Presentazioni", 65110567], ["Alleanze", 65110568], ["Prestavolti", 65123374], ["Richieste e legami", 65123375], ["Chiacchiere", 65123388], ["Giochi e contest", 65123389], ["Archivio missioni", 65123390]]],
+  };
+  function orig(sel) {
+    return q(".wg-topbar " + sel) || q(sel);
+  }
+  function phone() {
+    if (q("#sp-flip") || B.classList.contains("guest") || !q(".wg-topbar")) return;
+    H.classList.add("spy-ph");
+    var nick = orig(".nick"),
+      av = orig(".avatar img"),
+      admin = orig("li.av-m-admin > a");
+    var btn = d.createElement("button");
+    btn.type = "button";
+    btn.id = "sp-flip";
+    btn.setAttribute("aria-label", "Apri il telefono di ANGEL: il menu");
+    btn.setAttribute("aria-expanded", "false");
+    btn.innerHTML =
+      '<span class="sp-fl-ant" aria-hidden="true"></span><span class="sp-fl-body"><span class="sp-fl-cam" aria-hidden="true"></span>' +
+      '<span class="sp-fl-scr"><b class="sp-fl-time">--:--</b><small>Velvet City</small></span><span class="sp-fl-logo">ANGEL</span><em class="sp-fl-n" hidden>0</em></span>' +
+      '<span class="sp-fl-charm" aria-hidden="true"></span>';
+    var apps = APPS.filter(function (x) {
+      return x[0] !== "admin" || admin;
+    })
+      .map(function (x) {
+        return '<a class="sp-app sp-app-' + x[0] + '" href="' + x[3] + '" data-app="' + x[0] + '"><i>' + ico(x[2]) + '<em class="sp-app-n" hidden>0</em></i><span>' + esc(x[1]) + "</span></a>";
+      })
+      .join("");
+    var views = Object.keys(VIEWS)
+      .map(function (k) {
+        var v = VIEWS[k];
+        return (
+          '<div class="sp-pv" data-v="' + k + '" hidden><p class="sp-pv-h"><button type="button" data-back="1" aria-label="Indietro">&#9664;</button><b>' + esc(v[0]) + "</b></p><ul>" +
+          v[1]
+            .map(function (s) {
+              var c = (C.sections || {})["f" + s[1]] || {};
+              return '<li><a href="/?f=' + s[1] + '"><span class="sp-pv-img"' + (c.img ? ' style="background-image:url(' + esc(c.img.replace(/w=\d+/, "w=160")) + ')"' : "") + '></span><span><b>' + esc(s[0]) + "</b>" + (c.quote ? "<small>" + esc(c.quote) + "</small>" : "") + "</span></a></li>";
+            })
+            .join("") +
+          "</ul></div>"
+        );
+      })
+      .join("");
+    var box = d.createElement("div");
+    box.id = "sp-phone";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-label", "Il telefono di ANGEL");
+    box.hidden = true;
+    box.innerHTML =
+      '<div class="sp-p2"><div class="sp-p2-top"><span class="sp-p2-ear" aria-hidden="true"></span><div class="sp-p2-scr">' +
+      '<p class="sp-p2-st"><span class="sp-p2-sig" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>ANGEL</b><span class="sp-p2-time">--:--</span><span class="sp-p2-bat" aria-hidden="true"><i></i></span></p>' +
+      '<div class="sp-pv is-home" data-v="home">' +
+      '<div class="sp-p2-me"><span class="sp-p2-av">' + (av ? '<img src="' + esc(av.getAttribute("src")) + '" alt="">' : "") + "</span><span><b>" + esc(nick ? nick.textContent.trim() : "Agente") + '</b><button type="button" class="sp-p2-who" data-app="who">Gioca come &#9662;</button></span></div>' +
+      '<div class="sp-apps">' + apps + "</div></div>" +
+      views +
+      "</div></div>" +
+      '<span class="sp-p2-hinge" aria-hidden="true"></span>' +
+      '<div class="sp-p2-bot"><button type="button" class="sp-p2-k" data-back="1">&#9664;<small>indietro</small></button><button type="button" class="sp-p2-ok" data-close="1" aria-label="Chiudi il telefono">OK</button><button type="button" class="sp-p2-k" data-app="home-k">&#8962;<small>home</small></button>' +
+      '<span class="sp-p2-pad" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>';
+    B.appendChild(box);
+    B.appendChild(btn);
+    function view(v) {
+      qa(".sp-pv", box).forEach(function (x) {
+        x.hidden = attr(x, "data-v") !== v;
+      });
     }
-    var m = d.createElement("nav");
-    m.id = "sp-start";
-    m.setAttribute("aria-label", "Menu Start");
-    m.innerHTML =
-      '<div class="sp-st-side" aria-hidden="true"><b>Spyiconic <span>ANGEL OS 2.0</span></b></div>' +
-      '<div class="sp-st-main"><div class="sp-st-head"><span class="sp-st-av">' + (av ? '<img src="' + esc(av.getAttribute("src")) + '" alt="">' : "") + "</span><span><b>" + esc(nick ? nick.textContent.trim() : "Agente") + "</b><small>accesso autorizzato</small></span></div>" +
-      '<div class="sp-st-cols"><div>' + grp(START[0]) + grp(START[1]) + grp(START[4]) + "</div><div>" + grp(START[2]) + grp(START[3]) + "</div></div>" +
-      '<p class="sp-st-foot"><span>Velvet City &middot; The Halo, livello -10</span><span>Esc per chiudere</span></p></div>';
-    B.appendChild(m);
     function open(on) {
-      H.classList.toggle("spy-start", on);
-      brand.setAttribute("aria-expanded", String(on));
+      box.hidden = !on;
+      H.classList.toggle("spy-phone-open", on);
+      btn.setAttribute("aria-expanded", String(on));
+      if (on) {
+        view("home");
+        var f = q(".sp-app", box);
+        if (f) setTimeout(function () {
+          f.focus();
+        }, 60);
+      }
     }
-    brand.setAttribute("aria-haspopup", "true");
-    brand.setAttribute("aria-expanded", "false");
-    brand.setAttribute("title", "Menu Start");
-    brand.addEventListener("click", function (e) {
-      e.preventDefault();
-      open(!H.classList.contains("spy-start"));
-    });
-    d.addEventListener("click", function (e) {
-      if (!H.classList.contains("spy-start")) return;
-      if (e.target.closest && (e.target.closest("#sp-start") || e.target.closest(".al-brand"))) return;
+    function later(fn) {
       open(false);
+      setTimeout(fn, 60);
+    }
+    btn.addEventListener("click", function () {
+      open(box.hidden);
+    });
+    box.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t.closest("[data-close]")) return open(false);
+      if (t.closest("[data-back]")) return view("home");
+      var a = t.closest("[data-app]");
+      if (!a) return;
+      var k = attr(a, "data-app");
+      if (/^(home|bacheca|manuale|schedario)$/.test(k)) return;
+      e.preventDefault();
+      var o;
+      if (k === "home-k") return view("home");
+      if (VIEWS[String(a.getAttribute("href") || "").slice(1)]) return view(String(a.getAttribute("href")).slice(1));
+      if (k === "linea" || k === "msg") return later(function () {
+        if (window.OLF_IRIS) window.OLF_IRIS.open(k === "msg" ? "msg" : "falo");
+      });
+      if (k === "cerca") return later(function () {
+        d.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true }));
+      });
+      if (k === "tema") return (o = orig(".al-theme button")) && o.click();
+      if (k === "identita") return later(function () {
+        (o = q(".al-side-tab")) && o.click();
+      });
+      var map = { notifiche: "a[title=Notifiche]", disc: "li.av-m-disc > a", turno: ".al-tt-btn", utenti: "li.av-m-users > a", account: "li.av-m-account > a", admin: "li.av-m-admin > a", ff: "li.av-m-ff > a", who: ".olf-who-btn" };
+      if (map[k])
+        later(function () {
+          (o = orig(map[k])) && o.click();
+        });
     });
     d.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") open(false);
+      if (e.key === "Escape" && !box.hidden) open(false);
+      if (e.altKey && !e.ctrlKey && (e.key === "m" || e.key === "M")) {
+        e.preventDefault();
+        open(box.hidden);
+      }
     });
-  }
-  function taskbar() {
-    var bar = q(".wg-topbar");
-    if (!bar || !H.classList.contains("spy-tb")) return;
-    var brand = q(".al-brand", bar);
-    if (brand && !q(".sp-task-win", bar)) {
-      var here = q("ul.nav li:last-child") || null,
-        name = (here && here.textContent.trim()) || (B.id === "board" ? "Desktop" : (d.title || "").split(" - ")[0]);
-      var w = d.createElement("span");
-      w.className = "sp-task-win";
-      w.innerHTML = "<i></i><span>" + esc(name || "Spyiconic") + "</span>";
-      brand.parentNode.insertBefore(w, brand.nextSibling);
+    d.addEventListener("click", function (e) {
+      if (box.hidden || e.target.closest("#sp-phone") || e.target.closest("#sp-flip")) return;
+      open(false);
+    });
+    /* l'ora sullo schermo esterno e su quello interno; i numeri delle novita' */
+    function tick() {
+      var t = vcNow(),
+        hm = pad(t.h) + ":" + pad(t.mi);
+      q(".sp-fl-time", btn).textContent = hm;
+      q(".sp-p2-time", box).textContent = hm;
+      var n = 0;
+      [["msg", "li.av-m-msg > a"], ["notifiche", "a[title=Notifiche]"]].forEach(function (x) {
+        var el = orig(x[1]),
+          m = el ? String(el.textContent || "").match(/\d+/) : null,
+          c = m ? +m[0] : 0,
+          bd = q(".sp-app-" + x[0] + " .sp-app-n", box);
+        if (bd) {
+          bd.hidden = !c;
+          bd.textContent = c;
+        }
+        n += c;
+      });
+      var em = q(".sp-fl-n", btn);
+      em.hidden = !n;
+      em.textContent = n;
+      btn.classList.toggle("is-ringing", n > 0);
     }
-    var right = q("ul.right", bar);
-    if (right && !q(".sp-tray-clock", right)) {
-      var li = d.createElement("li");
-      li.className = "sp-tray-clock";
-      li.setAttribute("title", "Ora di Velvet City");
-      li.innerHTML = "<b>--:--</b><small>Velvet City</small>";
-      var th = q(".al-theme", right);
-      right.insertBefore(li, th || null);
-      var tick = function () {
-        var t = vcNow();
-        q("b", li).textContent = pad(t.h) + ":" + pad(t.mi);
-      };
-      tick();
-      setInterval(tick, 20000);
-    }
-    startMenu();
+    tick();
+    setInterval(tick, 15000);
   }
 
   /* ---------- adesivi: cuori, stelle, farfalle e ciliegie sulle finestre ---------- */
@@ -9206,7 +9296,7 @@ var WG_CONFIG = {
     gameTopic();
     themeNames();
     foot();
-    taskbar();
+    phone();
     stickers();
   }
 
