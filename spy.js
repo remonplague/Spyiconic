@@ -288,6 +288,87 @@ var WG_CONFIG = {
   ];
   var NUKE = { k: "altro", name: "Fuori protocollo", land: "Contatti, civili e talenti senza etichetta", kanji: "✦", c: "#C9BEDC", svg: '<path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/>' };
   var NONE = { k: "none", name: "", land: "", kanji: "✦", c: "#FF4FA3", svg: '<path d="M12 4c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3z"/><path d="M5 13c2.4 1.6 4.6 2.4 7 2.4s4.6-.8 7-2.4M8 18.5c1.4.7 2.7 1 4 1s2.6-.3 4-1"/>' };
+  /* i talenti del Protocollo Angel: sei per archetipo. Nel dossier basta scrivere il nome,
+     la skin aggiunge effetto, frequenza e colore. u = quando si usa */
+  window.SPY_TALENTI = {
+    face: [
+      ["Tutti gli occhi su di me", "scena", "Quando prendi la scena, un alleato agisce non visto con un dado in più."],
+      ["Seconda pelle", "sempre", "Più effetto quando reciti sotto travestimento o con una copertura costruita."],
+      ["Il numero giusto", "missione", "Una volta per missione conosci già qualcuno alla festa, all’evento o in ufficio."],
+      ["Sorriso disarmante", "resistere", "Un dado in più per resistere alle conseguenze sociali: figuracce, sospetti, scandali."],
+      ["Gossip", "tra le missioni", "Tra una missione e l’altra metti in giro una voce: entro sera arriva dove vuoi tu."],
+      ["Mille facce", "missione", "Una volta per missione l’Esposizione che stavi per prendere finisce su un’identità di riserva."],
+    ],
+    glitch: [
+      ["Backdoor", "missione", "Una volta per missione un sistema che hai già toccato è aperto, senza tiro."],
+      ["Occhio nel cielo", "sempre", "Puoi osservare attraverso le telecamere della città come se fossi sul posto."],
+      ["Rumore bianco", "fine missione", "A fine missione togli 1 Esposizione a un agente: le sue tracce spariscono dai server."],
+      ["Overclock", "missione", "Una volta per missione ti spingi oltre gratis quando hackeri."],
+      ["Deepfake", "sempre", "In video o al telefono puoi usare Hackerare al posto di Recitare: la faccia e la voce sono finte."],
+      ["Ping", "missione", "Sai sempre dove si trova un telefono che hai avuto in mano, fino a fine missione."],
+    ],
+    ghost: [
+      ["Passo di velluto", "sempre", "Più effetto quando ti muovi senza farti vedere."],
+      ["Mani di seta", "sempre", "Piccoli furti senza tiro, quando la posizione è controllata."],
+      ["Via d’uscita", "sempre", "C’è sempre una finestra, un condotto o una porta di servizio: dimmi dove."],
+      ["Nessun volto", "resistere", "Un dado in più per resistere quando qualcuno prova a riconoscerti."],
+      ["Ombra lunga", "scena", "Quando pedini qualcuno, a fine scena sai dove va e con chi parla."],
+      ["Già dentro", "missione", "Una volta per missione un flashback per essere già nel posto giusto non costa Pressione."],
+    ],
+    striker: [
+      ["Guardia del corpo", "sempre", "Prendi tu una conseguenza al posto di un alleato vicino."],
+      ["Tacchi da combattimento", "sempre", "Qualsiasi oggetto in mano tua è un’arma, scarpe comprese."],
+      ["Colpo di grazia", "sempre", "Più effetto contro un avversario già in difficoltà."],
+      ["Nervi d’acciaio", "resistere", "Un dado in più per resistere alla paura e alle minacce."],
+      ["Ring di Lowline", "sempre", "Conosci il circuito di Headlock: un dado in più a Imporsi con chi combatte per soldi."],
+      ["Rialzati", "missione", "Una volta per missione ignori una ferita fino alla fine della scena."],
+    ],
+    driver: [
+      ["Motore acceso", "sempre", "Si parte al volo, sempre: nessun tiro per salire e scappare."],
+      ["Manovra impossibile", "missione", "Una volta per missione una manovra riesce come un colpo da icona."],
+      ["Garage segreto", "sempre", "Hai un mezzo nascosto in ogni quartiere di Velvet City."],
+      ["Copilota", "sempre", "Un alleato a bordo con te agisce con un dado in più."],
+      ["Scorciatoia", "scena", "Quando fuggi, scegli tu dove finisce l’inseguimento."],
+      ["Sotto il cofano", "sempre", "Su qualsiasi veicolo puoi usare Guidare al posto di Congegnare."],
+    ],
+    gadget: [
+      ["Prototipo", "missione", "Una volta per missione tiri fuori un gadget che non era nella borsa."],
+      ["Ci vuole un minuto", "sempre", "Ripari o saboti in metà del tempo."],
+      ["Kaboom", "sempre", "Più effetto con esplosivi, fumogeni e cortocircuiti."],
+      ["Manuale d’uso", "sempre", "Un alleato che usa un tuo gadget lo fa con un dado in più."],
+      ["Borsa senza fondo", "sempre", "Qualunque borsa tu scelga, ha un posto in più."],
+      ["Laboratorio", "tra le missioni", "Tra una missione e l’altra costruisci un gadget personale nuovo per un alleato."],
+    ],
+    mastermind: [
+      ["Il piano", "sempre", "I tuoi flashback costano un punto di Pressione in meno."],
+      ["Rubrica", "sempre", "Hai un contatto in ogni ambiente: dimmi chi chiami."],
+      ["Leggere la stanza", "scena", "All’inizio di una scena fai una domanda allo staff, e la risposta è vera."],
+      ["Scacco", "scena", "Quando un piano va storto, un alleato ritira un dado."],
+      ["Lavagna", "missione", "Una volta per missione colleghi due indizi: lo staff ti dice se sono legati."],
+      ["In cuffia", "scena", "Da remoto guidi un alleato: per un tiro usa il tuo Intuire al posto della sua azione."],
+    ],
+  };
+  window.SPY_TALENTO = function (name) {
+    var n = String(name || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .replace(/[’']/g, "'")
+      .trim();
+    var T = window.SPY_TALENTI,
+      out = null;
+    Object.keys(T).some(function (k) {
+      return T[k].some(function (t) {
+        var m = t[0].toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’']/g, "'");
+        if (m === n) {
+          out = { n: t[0], u: t[1], e: t[2], a: k };
+          return true;
+        }
+        return false;
+      });
+    });
+    return out;
+  };
   function glyph(v) {
     v = v || NONE;
     return v.svg
@@ -1869,7 +1950,8 @@ var WG_CONFIG = {
         esposizione: pick(F, "esposizione"),
         cicatrici: pick(F, "cicatrici", "trauma"),
         gadget: pick(F, "gadget", "equipaggiamento"),
-        talenti: pick(F, "talenti"),
+        talenti: pick(F, "talenti", "talento"),
+        specialita: pick(F, "specialita", "specializzazioni", "competenze"),
         handler: pick(F, "handler"),
       };
       (window.SPY_ATTR || []).forEach(function (A) {
@@ -1930,7 +2012,45 @@ var WG_CONFIG = {
           (v.name ? '<p class="sp-arch" style="--vc:' + v.c + '">' + crest(v) + "<span><b>" + esc(v.name) + "</b><small>" + esc(v.land) + "</small></span></p>" : "") +
           prot +
           "</section>";
-      /* sorveglianza (moodboard), talenti e gadget */
+      /* i talenti: il nome basta, effetto e frequenza arrivano dal Protocollo Angel */
+      var TU = { sempre: "Sempre attivo", missione: "Una volta per missione", scena: "Una volta per scena", resistere: "Per resistere", "tra le missioni": "Tra una missione e l\u2019altra", "fine missione": "A fine missione" };
+      var GODS = window.OLF_GODS || [],
+        GLY = window.OLF_GLYPH || function () {
+          return "";
+        };
+      var tl = String(c.talenti || "")
+        .split(/\s*[,;]\s*/)
+        .filter(Boolean);
+      var spl = String(c.specialita || "")
+        .split(/\s*[,;]\s*/)
+        .filter(Boolean);
+      if (tl.length || spl.length) {
+        h += '<section class="al3-sh-sec ex-ds-sec sp-tal-sec"><h3 class="al-box-h"><span>Talenti</span>Quello che sa fare meglio di chiunque</h3>';
+        if (tl.length)
+          h +=
+            '<div class="sp-tals">' +
+            tl
+              .map(function (n, i) {
+                var T = window.SPY_TALENTO ? window.SPY_TALENTO(n) : null,
+                  g =
+                    (T &&
+                      GODS.filter(function (x) {
+                        return x.k === T.a;
+                      })[0]) ||
+                    v;
+                return (
+                  '<article class="sp-tal" style="--tc:' + esc(g.c || v.c) + ";--i:" + i + '"><span class="sp-tal-g">' + GLY(g) + "</span><div>" +
+                  '<p class="sp-tal-k">' + esc(T ? (g.name || "") + " \u00b7 " + (TU[T.u] || T.u) : "Talento personale") + "</p>" +
+                  "<h4>" + esc(T ? T.n : n) + "</h4>" +
+                  "<p>" + esc(T ? T.e : "Concordato con lo staff: l\u2019effetto \u00e8 scritto nella storia dell\u2019agente.") + "</p></div></article>"
+                );
+              })
+              .join("") +
+            "</div>";
+        if (spl.length) h += '<div class="sp-spec"><span>Specialit&agrave;</span><p class="in-tags sp-tags">' + spl.map(function (t) { return "<i>" + esc(t) + "</i>"; }).join("") + "</p><small>Una volta per scena, se una specialit&agrave; c&rsquo;entra davvero: un dado in pi&ugrave;.</small></div>";
+        h += "</section>";
+      }
+      /* sorveglianza (moodboard) e gadget */
       function tags(s) {
         return String(s || "")
           .split(/\s*[,;·]\s*/)
@@ -1943,7 +2063,6 @@ var WG_CONFIG = {
       var tr =
         '<div class="ex-ds-traits">' +
         [
-          ["Talenti", c.talenti],
           ["Gadget personali", c.gadget],
         ]
           .filter(function (t) {
@@ -1954,7 +2073,7 @@ var WG_CONFIG = {
           })
           .join("") +
         "</div>";
-      var hasTr = c.gadget || c.talenti;
+      var hasTr = c.gadget;
       if (mood.length || hasTr)
         h +=
           '<section class="ex-ds-band' + (mood.length ? "" : " no-mood") + (hasTr ? "" : " no-side") + '">' +
@@ -1968,7 +2087,7 @@ var WG_CONFIG = {
                 .join("") +
               "</div></div>"
             : "") +
-          (hasTr ? '<div class="ex-ds-side"><h3 class="al-box-h"><span>In borsa</span>Talenti e gadget</h3>' + tr + "</div>" : "") +
+          (hasTr ? '<div class="ex-ds-side"><h3 class="al-box-h"><span>In borsa</span>Sempre con s&eacute;</h3>' + tr + "</div>" : "") +
           "</section>";
       /* racconto */
       var T = [
@@ -5151,6 +5270,7 @@ var WG_CONFIG = {
     ["esposizione", "Esposizione"],
     ["cicatrici", "Cicatrici"],
     ["talenti", "Talenti"],
+    ["specialita", "Specialit\u00e0"],
     ["gadget", "Gadget"],
     ["handler", "Handler"],
     ["incantare", "Incantare"],
@@ -9047,11 +9167,15 @@ var WG_CONFIG = {
   }
 
   /* ---------- il menu e' un telefono a conchiglia: chiuso in basso a destra, si apre con tutte le app ---------- */
+  var HOME_ABS = "https://spyiconicprove.forumfree.it",
+    ROOT = /^msg\./i.test(location.hostname) ? HOME_ABS : "",
+    MSG_IN = "https://msg.forumfree.it/?act=Msg&CODE=01&c=1088606",
+    MSG_NEW = "https://msg.forumfree.it/?act=Msg&CODE=04&c=1088606";
   var APPS = [
-    ["home", "Home", "halo", "/"],
-    ["bacheca", "Bacheca", "bell", "/?f=65110566"],
-    ["manuale", "Manuale", "book", "/?f=65123370"],
-    ["schedario", "Schedario", "file", "/?f=65123371"],
+    ["home", "Home", "halo", ROOT + "/"],
+    ["bacheca", "Bacheca", "bell", ROOT + "/?f=65110566"],
+    ["manuale", "Manuale", "book", ROOT + "/?f=65123370"],
+    ["schedario", "Schedario", "file", ROOT + "/?f=65123371"],
     ["linea", "Linea", "wave", "#linea"],
     ["msg", "Messaggi", "letter", "#msg"],
     ["notifiche", "Notifiche", "star", "#notifiche"],
@@ -9072,6 +9196,21 @@ var WG_CONFIG = {
     "v-city": ["Velvet City", [["Seraph Mall", 65123376], ["The Halo", 65123377], ["Mirror District", 65123378], ["Neon Harbor", 65123379], ["Velvet Heights", 65123380], ["Vespera Plaza", 65123381], ["Lowline", 65123382], ["Vita di copertura", 65123383]]],
     "v-mondo": ["Nel mondo", [["Europa", 65123384], ["Asia e Oceania", 65123385], ["Americhe e resto del mondo", 65123386], ["Flashback", 65123387]]],
     "v-fuori": ["Fuori servizio", [["Presentazioni", 65110567], ["Alleanze", 65110568], ["Prestavolti", 65123374], ["Richieste e legami", 65123375], ["Chiacchiere", 65123388], ["Giochi e contest", 65123389], ["Archivio missioni", 65123390]]],
+  };
+  /* Linea aperta e Messaggi si aprono dentro lo schermo del telefono */
+  var PAPPS = {
+    linea: { t: "Linea aperta", s: "la chat di Velvet City \u00b7 ascoltano tutti", ic: "wave", url: HOME_ABS + "/?olf=falo", acts: [["reload", "&#8635;", "Aggiorna la linea"]] },
+    msg: {
+      t: "Messaggi",
+      s: "linea criptata \u00b7 solo per te",
+      ic: "letter",
+      url: MSG_IN,
+      acts: [
+        ["new", "&#9998;", "Nuovo messaggio"],
+        ["inbox", "&#9776;", "Messaggi in arrivo"],
+        ["full", "&#10530;", "Apri il Messenger completo"],
+      ],
+    },
   };
   function orig(sel) {
     return q(".wg-topbar " + sel) || q(sel);
@@ -9110,7 +9249,7 @@ var WG_CONFIG = {
           v[1]
             .map(function (s) {
               var c = (C.sections || {})["f" + s[1]] || {};
-              return '<li><a href="/?f=' + s[1] + '"><span class="sp-pv-img"' + (c.img ? ' style="background-image:url(' + esc(c.img.replace(/w=\d+/, "w=160")) + ')"' : "") + '></span><span><b>' + esc(s[0]) + "</b>" + (c.quote ? "<small>" + esc(c.quote) + "</small>" : "") + "</span></a></li>";
+              return '<li><a href="' + ROOT + "/?f=" + s[1] + '"><span class="sp-pv-img"' + (c.img ? ' style="background-image:url(' + esc(c.img.replace(/w=\d+/, "w=160")) + ')"' : "") + '></span><span><b>' + esc(s[0]) + "</b>" + (c.quote ? "<small>" + esc(c.quote) + "</small>" : "") + "</span></a></li>";
             })
             .join("") +
           "</ul></div>"
@@ -9129,17 +9268,74 @@ var WG_CONFIG = {
       '<div class="sp-p2-me"><span class="sp-p2-av">' + (av ? '<img src="' + esc(av.getAttribute("src")) + '" alt="">' : "") + "</span><span><b>" + esc(nick ? nick.textContent.trim() : "Agente") + '</b><button type="button" class="sp-p2-who" data-app="who">Gioca come &#9662;</button></span></div>' +
       '<div class="sp-apps">' + apps + "</div></div>" +
       views +
+      '<div class="sp-pv sp-pv-app" data-v="app" hidden><div class="sp-ap-h"><button type="button" class="sp-ap-back" data-back="1" aria-label="Torna alle app">&#9664;</button><span class="sp-ap-ic"></span><span class="sp-ap-t"><b></b><small></small></span><span class="sp-ap-acts"></span></div>' +
+      '<div class="sp-ap-body"><p class="sp-ap-wait"><span><i></i><i></i><i></i></span>Connessione alla linea criptata&hellip;</p></div></div>' +
       "</div></div>" +
       '<span class="sp-p2-hinge" aria-hidden="true"></span>' +
       '<div class="sp-p2-bot"><button type="button" class="sp-p2-k" data-back="1">&#9664;<small>indietro</small></button><button type="button" class="sp-p2-ok" data-close="1" aria-label="Chiudi il telefono">OK</button><button type="button" class="sp-p2-k" data-app="home-k">&#8962;<small>home</small></button>' +
       '<span class="sp-p2-pad" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>';
     B.appendChild(box);
     B.appendChild(btn);
+    var cur = "";
     function view(v) {
       qa(".sp-pv", box).forEach(function (x) {
         x.hidden = attr(x, "data-v") !== v;
       });
+      box.classList.toggle("is-app", v === "app");
+      if (v !== "app") cur = "";
     }
+    function frame(k) {
+      return q('.sp-ap-body iframe[data-k="' + k + '"]', box);
+    }
+    function openApp(k) {
+      var A = PAPPS[k];
+      if (!A) return;
+      if (box.hidden) open(true);
+      view("app");
+      cur = k;
+      box.setAttribute("data-cur", k);
+      q(".sp-ap-ic", box).innerHTML = ico(A.ic);
+      q(".sp-ap-t b", box).textContent = A.t;
+      q(".sp-ap-t small", box).textContent = A.s;
+      q(".sp-ap-acts", box).innerHTML = A.acts
+        .map(function (a) {
+          return '<button type="button" data-act="' + a[0] + '" title="' + a[2] + '" aria-label="' + a[2] + '">' + a[1] + "</button>";
+        })
+        .join("");
+      var body = q(".sp-ap-body", box);
+      qa("iframe", body).forEach(function (f) {
+        f.hidden = attr(f, "data-k") !== k;
+      });
+      var f = frame(k);
+      if (!f) {
+        f = d.createElement("iframe");
+        f.name = "spy-phone-" + k;
+        f.setAttribute("data-k", k);
+        f.title = A.t;
+        body.classList.add("is-wait");
+        f.addEventListener("load", function () {
+          body.classList.remove("is-wait");
+        });
+        f.src = A.url;
+        body.appendChild(f);
+      }
+    }
+    function act(a) {
+      var f = frame(cur);
+      if (a === "full") return (location.href = MSG_IN);
+      if (!f) return;
+      q(".sp-ap-body", box).classList.add("is-wait");
+      if (a === "new") f.src = MSG_NEW;
+      else if (a === "inbox") f.src = MSG_IN;
+      else f.src = PAPPS[cur].url;
+    }
+    window.SPY_PHONE = {
+      app: openApp,
+      toggleApp: function (k) {
+        if (!box.hidden && cur === k) open(false);
+        else openApp(k);
+      },
+    };
     function open(on) {
       box.hidden = !on;
       H.classList.toggle("spy-phone-open", on);
@@ -9163,6 +9359,8 @@ var WG_CONFIG = {
       var t = e.target;
       if (t.closest("[data-close]")) return open(false);
       if (t.closest("[data-back]")) return view("home");
+      var ac = t.closest("[data-act]");
+      if (ac) return act(attr(ac, "data-act"));
       var a = t.closest("[data-app]");
       if (!a) return;
       var k = attr(a, "data-app");
@@ -9171,9 +9369,7 @@ var WG_CONFIG = {
       var o;
       if (k === "home-k") return view("home");
       if (VIEWS[String(a.getAttribute("href") || "").slice(1)]) return view(String(a.getAttribute("href")).slice(1));
-      if (k === "linea" || k === "msg") return later(function () {
-        if (window.OLF_IRIS) window.OLF_IRIS.open(k === "msg" ? "msg" : "falo");
-      });
+      if (k === "linea" || k === "msg") return openApp(k);
       if (k === "cerca") return later(function () {
         d.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true }));
       });
@@ -9393,48 +9589,347 @@ var WG_CONFIG = {
     });
   }
 
-  /* ---------- la mappa di Velvet City: ogni segnaposto e' una sezione ---------- */
+  /* ---------- la mappa operativa di Velvet City: distretti, zoom e il fascicolo di ogni zona ---------- */
+  var DIST = [
+    { f: "65123380", id: "heights", n: "Velvet Heights", k: "Le colline · nord-ovest", c: "#c48bff", x: 16.5, y: 18.5, z: 1.9,
+      d: "Ville con piscina a sfioro, cancelli che si aprono solo su invito e feste che finiscono all’alba, o in cronaca. Qui i segreti costano più delle case.",
+      p: ["Hotel Belladonna", "Villa Sinclair", "Il belvedere di mezzanotte"], ctl: "Le vecchie famiglie", r: 3,
+      path: "M0 0H330L360 120L300 210L160 225L0 240Z" },
+    { f: "65123381", id: "vespera", n: "Vespera Plaza", k: "Centro direzionale · nord", c: "#8f9bff", x: 53, y: 9, z: 2,
+      d: "Torri di vetro, maxischermi e la sede della Vespera Corp. Ogni lampione ha una telecamera, ogni telecamera ha un archivio, e qualcuno lo sta leggendo.",
+      p: ["Torre Vespera", "La piazza degli schermi", "Sky lounge al sessantesimo piano"], ctl: "Vespera Corp", r: 4,
+      path: "M330 0H700L720 150L560 95L360 120Z" },
+    { f: "65123383", id: "vita", n: "Vita di copertura", k: "Campus e quartieri · est", c: "#8ee3a8", x: 85.5, y: 28, z: 1.8,
+      d: "Lezioni, turni al bar, coinquilini e cene di famiglia: la vita che gli agenti devono proteggere. È il distretto più tranquillo, finché qualcuno non suona al citofono.",
+      p: ["Velvet University", "Il caffè sotto casa", "Appartamenti condivisi"], ctl: "Nessuno, per ora", r: 1,
+      path: "M700 0H1000V330C960 348 910 380 860 410L740 330L640 220L720 150Z" },
+    { f: "65123376", id: "seraph", n: "Seraph Mall", k: "Il cuore della città", c: "#ff4fa3", x: 62, y: 31, z: 2,
+      d: "Boutique, fontane e maxischermi: migliaia di persone ogni giorno, e nessuna sa cosa c’è sotto i loro piedi. Il posto perfetto per un incontro che deve sembrare casuale.",
+      p: ["Fontana degli Angeli", "Food court", "Boutique Seraphine"], ctl: "ANGEL, in incognito", r: 2,
+      path: "M360 120L560 95L720 150L640 220L580 300L430 310L350 300L300 210Z" },
+    { f: "65123377", id: "halo", n: "The Halo", k: "Sotto il Seraph Mall", c: "#ffd6ec", x: 50.5, y: 34.2, z: 2.6, hq: 1,
+      d: "Il quartier generale di ANGEL, sotto le gallerie commerciali. Si entra da un ascensore che scende più in basso del previsto. Qui aspettano l’handler, i gadget e l’incarico.",
+      p: ["Sala briefing", "Laboratorio gadget", "Armadio delle coperture"], ctl: "ANGEL", r: 1,
+      path: "M459 205a46 46 0 1 0 92 0a46 46 0 1 0 -92 0Z" },
+    { f: "65123378", id: "mirror", n: "Mirror District", k: "Moda e redazioni · ovest", c: "#ffb547", x: 17, y: 65, z: 1.8,
+      d: "Passerelle, atelier e redazioni: tra un casting e un servizio fotografico una voce fa il giro della città in poche ore. Ogni foto è un indizio, ogni flash un rischio.",
+      p: ["La passerella del Mirror", "Redazione di Mirror Magazine", "Atelier e showroom"], ctl: "Le riviste", r: 2,
+      path: "M0 240L160 225L300 210L350 300L430 310L330 410L360 600H0Z" },
+    { f: "65123382", id: "lowline", n: "Lowline", k: "Il circuito · sud-est", c: "#ff6b6b", x: 71.5, y: 63, z: 2,
+      d: "Parcheggi sotterranei, garage senza insegna e il circuito clandestino di Headlock. Le regole non sono scritte: le scrive chi resta in piedi.",
+      p: ["Il ring di Headlock", "Garage 13", "Il club senza nome"], ctl: "Headlock", r: 5,
+      path: "M640 220L740 330L860 410C800 445 720 462 650 476L560 420L580 300Z" },
+    { f: "65123379", id: "harbor", n: "Neon Harbor", k: "Il porto · sud", c: "#46ddeb", x: 48, y: 78, z: 1.9,
+      d: "Gli yacht attraccano accanto ai magazzini del porto. Container, scambi notturni e feste in barca che non finiscono mai sul giornale.",
+      p: ["Molo 9", "Yacht club", "Magazzini doganali"], ctl: "Contrabbandieri e armatori", r: 4,
+      path: "M430 310L580 300L560 420L650 476C590 500 520 545 470 600H360L330 410Z" },
+  ];
+  var COAST = "M1000 330C960 348 910 380 860 410C800 445 720 462 650 476C590 500 520 545 470 600";
+  function mapArt() {
+    var land = "M0 0H1000V330C960 348 910 380 860 410C800 445 720 462 650 476C590 500 520 545 470 600H0Z";
+    return (
+      '<svg class="sp-map-art" viewBox="0 0 1000 600" aria-hidden="false" role="group" aria-label="Distretti di Velvet City">' +
+      '<defs><pattern id="sp-wv" width="22" height="10" patternUnits="userSpaceOnUse"><path d="M0 5c3-3 8-3 11 0s8 3 11 0" class="m-wave"/></pattern><clipPath id="sp-land"><path d="' + land + '"/></clipPath></defs>' +
+      '<rect class="m-sea" width="1000" height="600" data-sea="1"/><rect width="1000" height="600" fill="url(#sp-wv)" opacity=".6" pointer-events="none"/>' +
+      '<path class="m-land" d="' + land + '"/>' +
+      DIST.map(function (D) {
+        return '<path class="m-d' + (D.hq ? " is-hq" : "") + '" data-f="' + D.f + '" d="' + D.path + '" style="--dc:' + D.c + '"><title>' + esc(D.n) + "</title></path>";
+      }).join("") +
+      '<g class="m-deco" clip-path="url(#sp-land)" pointer-events="none">' +
+      '<path class="m-hill" d="M30 60c50-25 120-25 170 5s100 30 140 0M20 120c70-25 140-15 200 15s110 30 150 0M10 180c80-18 160-5 220 25M60 30c40-15 90-12 130 8"/>' +
+      '<path class="m-grid" d="M380 140H700M370 170H690M360 260H600M380 330H560M720 200H1000M760 260H980M400 140V300M460 130V300M620 120V220M820 0V300M900 0V320M180 260V600M260 250V600M60 300H320M40 380H330M30 460H350M30 540H360"/>' +
+      '<path class="m-ave" d="M120 470 760 120M40 300C200 280 320 230 520 250S860 300 1000 260M330 0C340 120 320 220 350 300M700 0C700 120 680 180 640 220"/>' +
+      '<path class="m-tower" d="M430 40h16v52h-16zM455 22h12v70h-12zM476 46h18v46h-18zM600 30h14v62h-14zM620 50h12v42h-12zM640 38h10v54h-10z"/>' +
+      '<path class="m-house" d="M770 60h40v28h-40zM825 60h40v28h-40zM880 60h40v28h-40zM790 110h70v42h-70zM880 120h44v30h-44zM760 200h36v24h-36zM810 210h36v24h-36z"/>' +
+      '<path class="m-park" d="M80 300h70v50h-70zM860 170h70v40h-70z"/>' +
+      '<path class="m-run" d="M60 540 300 300"/>' +
+      '<path class="m-track" d="M650 300c40-22 95-2 115 30s-8 62-60 72-95-20-84-52 8-38 29-50z"/>' +
+      '<path class="m-box" d="M470 420h22v12h-22zM496 420h22v12h-22zM470 436h22v12h-22zM522 436h22v12h-22zM600 440h20v12h-20zM600 456h20v12h-20z"/>' +
+      '<circle class="m-mall" cx="505" cy="205" r="24"/><circle class="m-halo" cx="505" cy="205" r="40"/>' +
+      "</g>" +
+      '<path class="m-coast" d="' + COAST + '"/>' +
+      '<path class="m-pier" d="M612 491l16 28M565 518l14 28M700 466l12 26M780 440l12 24"/>' +
+      '<text class="m-lbl is-sea" x="830" y="560">OCEANO PACIFICO</text>' +
+      "</svg>"
+    );
+  }
+  function secCard(f) {
+    var li = q('.board li[id="f' + f + '"]') || q(".board .f" + f),
+      o = { n: 0, last: null, isNew: false };
+    if (!li) return o;
+    var cnt = q(".wg-count", li),
+      m = cnt ? String(cnt.textContent).match(/\d+/) : null;
+    o.n = m ? +m[0] : 0;
+    var lt = q(".wg-last-title", li);
+    if (lt) o.last = { t: lt.textContent.trim(), h: lt.getAttribute("href"), w: (q(".wg-last-when", li) || {}).textContent || "", who: (q(".wg-last-who", li) || {}).textContent || "" };
+    o.isNew = /(^|\s)on(\s|$)/.test(li.className);
+    return o;
+  }
+  var LIVE = {};
+  function liveTopics(f) {
+    if (LIVE[f]) return LIVE[f];
+    LIVE[f] = fetch("/?f=" + f, { credentials: "same-origin" })
+      .then(function (r) {
+        return r.text();
+      })
+      .then(function (h) {
+        var doc = new DOMParser().parseFromString(h, "text/html");
+        return qa("ol.big_list > li", doc)
+          .filter(function (li) {
+            return q(".bb h3 a", li);
+          })
+          .slice(0, 4)
+          .map(function (li) {
+            var a = q(".bb h3 a", li),
+              r = q(".yy .replies em", li);
+            return {
+              t: a.textContent.trim(),
+              h: a.getAttribute("href"),
+              d: ((q(".bb .desc", li) || {}).textContent || "").trim(),
+              w: ((q(".zz .when", li) || {}).textContent || "").trim(),
+              who: ((q(".zz .who a", li) || {}).textContent || "").trim(),
+              r: r ? +r.textContent || 0 : 0,
+              on: !/(^|\s)off(\s|$)/.test(li.className),
+            };
+          });
+      })
+      .catch(function () {
+        return [];
+      });
+    return LIVE[f];
+  }
+  function risk(n) {
+    var s = "";
+    for (var i = 1; i <= 5; i++) s += "<i" + (i <= n ? ' class="on"' : "") + "></i>";
+    return '<span class="sp-risk" style="--r:' + n + '">' + s + "</span>";
+  }
   function map() {
     var box = q("[data-spy-map]");
     if (!box || box.getAttribute("data-on")) return;
     box.setAttribute("data-on", "1");
-    var tip = q(".sp-map-tip", box),
-      S = C.sections || {};
-    qa(".sp-pin", box).forEach(function (p) {
-      var f = attr(p, "data-f"),
-        s = S["f" + f] || {},
-        sec = d.querySelector('.board li[id="f' + f + '"], .board li.f' + f + ', .board a[href*="f=' + f + '"]');
-      p.setAttribute("href", "/?f=" + f);
-      if (sec) {
-        var li = sec.closest ? sec.closest("li") : null;
-        if (li && /(^|\s)on(\s|$)/.test(li.className)) p.classList.add("is-new");
-      }
-      function show() {
-        if (!tip) return;
-        tip.innerHTML =
-          (s.img ? '<span class="sp-tip-img" style="background-image:url(' + esc(s.img.replace(/w=\d+/, "w=420")) + ')"></span>' : "") +
-          '<span class="sp-tip-t"><small>' + esc(attr(p, "data-k") || "Velvet City") + "</small><b>" + esc(attr(p, "data-n")) + "</b>" + (s.quote ? "<em>" + esc(s.quote) + "</em>" : "") + "<i>Entra &rarr;</i></span>";
-        var r = p.getBoundingClientRect(),
-          R = box.getBoundingClientRect(),
-          x = r.left - R.left + r.width / 2,
-          y = r.top - R.top;
-        tip.style.left = Math.max(130, Math.min(R.width - 130, x)) + "px";
-        tip.style.top = y + "px";
-        tip.classList.toggle("is-below", y < 190);
-        tip.classList.add("on");
-        box.classList.add("is-hover");
-        p.classList.add("on");
-      }
-      function hide() {
-        if (tip) tip.classList.remove("on");
-        box.classList.remove("is-hover");
-        p.classList.remove("on");
-      }
-      p.addEventListener("mouseenter", show);
-      p.addEventListener("focus", show);
-      p.addEventListener("mouseleave", hide);
-      p.addEventListener("blur", hide);
+    var S = C.sections || {};
+    var info = {};
+    DIST.forEach(function (D) {
+      info[D.f] = secCard(D.f);
     });
+    box.innerHTML =
+      '<div class="sp-map"><div class="sp-map-world">' + mapArt() +
+      DIST.map(function (D) {
+        var I = info[D.f];
+        return (
+          '<button type="button" class="sp-pin' + (D.hq ? " is-halo" : "") + (I.isNew ? " is-new" : "") + '" data-f="' + D.f + '" style="left:' + D.x + "%;top:" + D.y + "%;--dc:" + D.c + '"><i></i><span>' + esc(D.n) + "</span>" +
+          (I.n ? '<em class="sp-pin-n" title="Missioni aperte">' + I.n + "</em>" : "") + "</button>"
+        );
+      }).join("") +
+      "</div>" +
+      '<div class="sp-map-tools"><button type="button" data-z="in" aria-label="Avvicina">+</button><button type="button" data-z="out" aria-label="Allontana">&minus;</button><button type="button" data-z="home" aria-label="Tutta la citt&agrave;">&#8962;</button></div>' +
+      '<p class="sp-map-k">trascina per spostarti &middot; clic e rotella (o +) per avvicinarti</p>' +
+      '<span class="sp-map-scale" aria-hidden="true"><i></i>1 km</span>' +
+      "</div>" +
+      '<aside class="sp-dist" aria-live="polite"><div class="sp-dchips" role="toolbar" aria-label="Distretti">' +
+      DIST.map(function (D) {
+        return '<button type="button" data-f="' + D.f + '" style="--dc:' + D.c + '"><i></i>' + esc(D.n) + "</button>";
+      }).join("") +
+      '</div><div class="sp-dcard"></div></aside>';
+    var stage = q(".sp-map", box),
+      world = q(".sp-map-world", box),
+      card = q(".sp-dcard", box),
+      sc = 1,
+      tx = 0,
+      ty = 0,
+      cur = "";
+    function Wd() {
+      return stage.clientWidth;
+    }
+    function Ht() {
+      return stage.clientHeight;
+    }
+    function apply(anim) {
+      var w = Wd(),
+        h = Ht();
+      sc = Math.max(1, Math.min(3.2, sc));
+      tx = Math.min(0, Math.max(w - w * sc, tx));
+      ty = Math.min(0, Math.max(h - h * sc, ty));
+      world.classList.toggle("is-anim", !!anim && !RM);
+      world.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + sc + ")";
+      world.style.setProperty("--z", sc);
+      stage.classList.toggle("is-zoomed", sc > 1.01);
+    }
+    function zoomAt(ns, px, py, anim) {
+      ns = Math.max(1, Math.min(3.2, ns));
+      var wx = (px - tx) / sc,
+        wy = (py - ty) / sc;
+      sc = ns;
+      tx = px - wx * sc;
+      ty = py - wy * sc;
+      apply(anim);
+    }
+    function focusOn(D) {
+      sc = D.z || 1.9;
+      tx = Wd() / 2 - (D.x / 100) * Wd() * sc;
+      ty = Ht() / 2 - (D.y / 100) * Ht() * sc;
+      apply(true);
+    }
+    function intro() {
+      var tot = 0,
+        hot = null;
+      DIST.forEach(function (D) {
+        var I = info[D.f];
+        tot += I.n;
+        if (I.n && (!hot || I.n > info[hot.f].n)) hot = D;
+      });
+      card.style.removeProperty("--dc");
+      card.className = "sp-dcard is-intro";
+      card.innerHTML =
+        '<div class="sp-dc-in"><p class="sp-dc-k">ANGEL &middot; mappa operativa</p><h3>Velvet City</h3>' +
+        '<p class="sp-dc-q">Una metropoli dove moda, potere e segreti si intrecciano.</p>' +
+        '<p class="sp-dc-d">Otto distretti, un quartier generale sotto i piedi di tutti. Trascina la mappa per spostarti e avvicinati con la rotella o con il +. Scegli un distretto per aprirne il fascicolo: chi lo controlla, quanto &egrave; rischioso e quali missioni sono aperte adesso.</p>' +
+        '<dl class="sp-dc-meta"><div><dt>Distretti</dt><dd>8</dd></div><div><dt>Missioni aperte</dt><dd>' + tot + "</dd></div><div><dt>Zona calda</dt><dd>" + (hot ? esc(hot.n) : "silenzio radio") + "</dd></div></dl>" +
+        '<p class="sp-dc-tip">Fuori citt&agrave;: <a href="/?f=65123384">Europa</a> &middot; <a href="/?f=65123385">Asia e Oceania</a> &middot; <a href="/?f=65123386">Americhe</a> &middot; <a href="/?f=65123387">Flashback</a></p></div>';
+    }
+    function show(D) {
+      var I = info[D.f],
+        s = S["f" + D.f] || {};
+      card.className = "sp-dcard";
+      card.style.setProperty("--dc", D.c);
+      card.innerHTML =
+        '<div class="sp-dc-img"' + (s.img ? ' style="background-image:url(' + esc(s.img.replace(/w=\d+/, "w=700")) + ')"' : "") + '><span class="sp-dc-k">' + esc(D.k) + "</span><h3>" + esc(D.n) + "</h3>" +
+        '<button type="button" class="sp-dc-x" data-x="1" aria-label="Torna a tutta la citt&agrave;">&times;</button></div>' +
+        '<div class="sp-dc-in">' +
+        (s.quote ? '<p class="sp-dc-q">' + esc(s.quote) + "</p>" : "") +
+        '<p class="sp-dc-d">' + esc(D.d) + "</p>" +
+        '<dl class="sp-dc-meta"><div><dt>Controllo</dt><dd>' + esc(D.ctl) + "</dd></div><div><dt>Rischio</dt><dd>" + risk(D.r) + "</dd></div><div><dt>Missioni</dt><dd>" + (I.n ? I.n + (I.n === 1 ? " aperta" : " aperte") : "nessuna") + "</dd></div></dl>" +
+        '<p class="sp-dc-l"><span>Luoghi</span>' + D.p.map(function (x) {
+          return "<i>" + esc(x) + "</i>";
+        }).join("") + "</p>" +
+        '<p class="sp-dc-h">Ultime trasmissioni</p><ul class="sp-dc-live"><li class="is-wait"><i></i><i></i><i></i></li></ul>' +
+        '<p class="sp-dc-acts"><a class="sp-btn is-main" href="/?f=' + D.f + '">Entra nel distretto &rarr;</a><a class="sp-btn" href="/?act=Post&amp;CODE=00&amp;f=' + D.f + '">+ Apri una missione</a></p>' +
+        "</div>";
+      liveTopics(D.f).then(function (list) {
+        if (cur !== D.f) return;
+        var ul = q(".sp-dc-live", card);
+        if (!ul) return;
+        ul.innerHTML = list.length
+          ? list
+              .map(function (t) {
+                return (
+                  '<li><a href="' + esc(t.h) + '"' + (t.on ? ' class="is-new"' : "") + "><b>" + esc(t.t) + "</b>" + (t.d ? "<small>" + esc(t.d) + "</small>" : "") +
+                  "<em>" + esc([t.w, t.who ? "di " + t.who : "", t.r ? t.r + (t.r === 1 ? " risposta" : " risposte") : "appena aperta"].filter(Boolean).join(" · ")) + "</em></a></li>"
+                );
+              })
+              .join("")
+          : '<li class="is-none">Silenzio radio: nessuna missione aperta qui. Apri tu la prima.</li>';
+      });
+    }
+    function select(f) {
+      var D = DIST.filter(function (x) {
+        return x.f === f;
+      })[0];
+      cur = D ? D.f : "";
+      qa(".m-d, .sp-pin, .sp-dchips button", box).forEach(function (el) {
+        var on = attr(el, "data-f") === cur;
+        el.classList.toggle("is-on", on);
+        if (el.tagName === "BUTTON" && el.closest(".sp-dchips")) el.setAttribute("aria-pressed", String(on));
+      });
+      stage.classList.toggle("has-sel", !!D);
+      if (D) {
+        show(D);
+        focusOn(D);
+      } else {
+        intro();
+        sc = 1;
+        tx = ty = 0;
+        apply(true);
+      }
+    }
+    function hover(f, on) {
+      qa('.m-d[data-f="' + f + '"], .sp-pin[data-f="' + f + '"]', box).forEach(function (el) {
+        el.classList.toggle("is-hover", on);
+      });
+      stage.classList.toggle("is-hovering", on);
+    }
+    /* trascinare, avvicinare */
+    var drag = null,
+      moved = false;
+    stage.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0 || e.target.closest(".sp-map-tools")) return;
+      drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty, id: e.pointerId };
+      moved = false;
+      stage.classList.add("is-live");
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x,
+        dy = e.clientY - drag.y;
+      if (!moved && Math.abs(dx) + Math.abs(dy) > 5) {
+        moved = true;
+        stage.classList.add("is-drag");
+      }
+      if (moved) {
+        tx = drag.tx + dx;
+        ty = drag.ty + dy;
+        apply(false);
+      }
+    });
+    window.addEventListener("pointerup", function () {
+      if (!drag) return;
+      drag = null;
+      stage.classList.remove("is-drag");
+      setTimeout(function () {
+        moved = false;
+      }, 0);
+    });
+    stage.addEventListener("pointerleave", function () {
+      if (!drag) stage.classList.remove("is-live");
+    });
+    stage.addEventListener(
+      "wheel",
+      function (e) {
+        if (!(e.ctrlKey || stage.classList.contains("is-live"))) return;
+        e.preventDefault();
+        var r = stage.getBoundingClientRect();
+        zoomAt(sc * (e.deltaY < 0 ? 1.18 : 1 / 1.18), e.clientX - r.left, e.clientY - r.top, false);
+      },
+      { passive: false },
+    );
+    stage.addEventListener("dblclick", function (e) {
+      if (e.target.closest(".sp-map-tools")) return;
+      var r = stage.getBoundingClientRect();
+      zoomAt(sc * 1.6, e.clientX - r.left, e.clientY - r.top, true);
+    });
+    box.addEventListener("click", function (e) {
+      var t = e.target;
+      var z = t.closest("[data-z]");
+      if (z) {
+        var k = attr(z, "data-z");
+        if (k === "home") return select("");
+        return zoomAt(sc * (k === "in" ? 1.4 : 1 / 1.4), Wd() / 2, Ht() / 2, true);
+      }
+      if (t.closest("[data-x]")) return select("");
+      if (moved) return;
+      var hit = t.closest(".sp-pin, .sp-dchips button") || (t.closest && t.closest(".m-d"));
+      if (hit) {
+        var f = attr(hit, "data-f");
+        return select(f === cur && hit.classList.contains("m-d") ? f : f);
+      }
+      if (t.closest && t.closest("[data-sea]")) select("");
+    });
+    qa(".m-d, .sp-pin", box).forEach(function (el) {
+      el.addEventListener("mouseenter", function () {
+        hover(attr(el, "data-f"), true);
+      });
+      el.addEventListener("mouseleave", function () {
+        hover(attr(el, "data-f"), false);
+      });
+    });
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && cur) select("");
+    });
+    window.addEventListener("resize", function () {
+      apply(false);
+    });
+    intro();
+    apply(false);
   }
 
   /* ---------- la chiamata di ANGEL: il telefono squilla, risponde chi entra ---------- */
@@ -9554,6 +10049,328 @@ var WG_CONFIG = {
       }).observe(cv);
   }
 
+  /* =====================================================================
+     IL MANUALE DI ANGEL: le discussioni del Manuale si scrivono in BBCode semplice
+     e la skin le impagina. Regole di scrittura:
+     - una riga tutta in grassetto = un capitolo (finisce nell'indice);
+     - una riga tutta in corsivo e breve = un sottotitolo;
+     - righe che iniziano con "- " = elenco; con "Nome: testo" diventano schede;
+     - "Nota:", "Attenzione:", "Esempio:", "Consiglio:" a inizio riga = riquadri;
+     - un link a #spy-azioni, #spy-archetipi, #spy-talenti o #spy-dadi = tabella automatica.
+     ===================================================================== */
+  var MANUAL = [
+    ["81309132", "Ambientazione", "La città, l’agenzia, i rivali"],
+    ["81309133", "Regolamento", "Come si gioca insieme"],
+    ["81309134", "Protocollo Angel", "Dadi, azioni, talenti"],
+    ["81309135", "Il dossier", "Come si scrive la scheda"],
+  ];
+  var ARCH_ACT = { face: ["Incantare", "Recitare"], glitch: ["Hackerare", "Osservare"], ghost: ["Infiltrarsi", "Acrobazie"], striker: ["Combattere", "Imporsi"], driver: ["Guidare", "Acrobazie"], gadget: ["Congegnare", "Indagare"], mastermind: ["Intuire", "Indagare"] };
+  var TU_M = { sempre: "Sempre attivo", missione: "1 volta per missione", scena: "1 volta per scena", resistere: "Per resistere", "tra le missioni": "Tra le missioni", "fine missione": "A fine missione" };
+  function mWidget(k) {
+    var GODS = window.OLF_GODS || [],
+      GLY = window.OLF_GLYPH || function () {
+        return "";
+      };
+    if (k === "azioni")
+      return (
+        '<div class="sp-mw sp-mw-act">' +
+        (window.SPY_ATTR || [])
+          .map(function (A, i) {
+            return (
+              '<section style="--i:' + i + '"><header><b>' + esc(A[1]) + "</b><small>" + esc(A[2]) + "</small></header><ul>" +
+              A[3]
+                .map(function (x) {
+                  return "<li><b>" + esc(x[2]) + "</b><span>" + esc(x[3]) + "</span></li>";
+                })
+                .join("") +
+              "</ul></section>"
+            );
+          })
+          .join("") +
+        "</div>"
+      );
+    if (k === "archetipi")
+      return (
+        '<div class="sp-mw sp-mw-arch">' +
+        GODS.map(function (g) {
+          var a = ARCH_ACT[g.k] || [];
+          return (
+            '<article style="--tc:' + g.c + '"><span class="sp-tal-g">' + GLY(g) + "</span><div><h4>" + esc(g.name) + "</h4><p>" + esc(g.land.split(":").slice(1).join(":").trim() || g.land) + "</p>" +
+            (a.length ? '<p class="sp-mw-pts"><i>' + esc(a[0]) + " 2</i><i>" + esc(a[1]) + " 1</i></p>" : "") + "</div></article>"
+          );
+        }).join("") +
+        "</div>"
+      );
+    if (k === "talenti") {
+      var T = window.SPY_TALENTI || {};
+      return (
+        '<div class="sp-mw sp-mw-tal"><div class="sp-mw-tabs" role="tablist">' +
+        GODS.map(function (g, i) {
+          return '<button type="button" role="tab" data-t="' + g.k + '" style="--tc:' + g.c + '" aria-selected="' + (i === 0) + '"><span class="sp-tal-g">' + GLY(g) + "</span>" + esc(g.name) + "</button>";
+        }).join("") +
+        "</div>" +
+        GODS.map(function (g, i) {
+          return (
+            '<div class="sp-tals" data-p="' + g.k + '"' + (i ? " hidden" : "") + ">" +
+            (T[g.k] || [])
+              .map(function (t, j) {
+                return '<article class="sp-tal" style="--tc:' + g.c + ";--i:" + j + '"><span class="sp-tal-g">' + GLY(g) + '</span><div><p class="sp-tal-k">' + esc(g.name + " · " + (TU_M[t[1]] || t[1])) + "</p><h4>" + esc(t[0]) + "</h4><p>" + esc(t[2]) + "</p></div></article>";
+              })
+              .join("") +
+            "</div>"
+          );
+        }).join("") +
+        "</div>"
+      );
+    }
+    if (k === "dadi")
+      return (
+        '<div class="sp-mw sp-mw-dice">' +
+        [
+          ["6 6", "is-crit", "Colpo da icona", "Due 6: riesci con un vantaggio in più."],
+          ["6", "is-ok", "Pulito", "Riesci, senza conseguenze."],
+          ["4 5", "is-mix", "Con un prezzo", "Riesci, ma qualcosa costa: un danno, un rumore, un sospetto."],
+          ["1 2 3", "is-ko", "Va male", "Non riesci e la situazione peggiora."],
+        ]
+          .map(function (x) {
+            return (
+              '<article class="' + x[1] + '"><span class="sp-dice">' +
+              x[0]
+                .split(" ")
+                .map(function (n) {
+                  return '<i data-n="' + n + '">' + n + "</i>";
+                })
+                .join("") +
+              "</span><h4>" + x[2] + "</h4><p>" + x[3] + "</p></article>"
+            );
+          })
+          .join("") +
+        "</div>"
+      );
+    return "";
+  }
+  function manual() {
+    if (B.id !== "topic" || !/(^|\s)f65123370(\s|$)/.test(B.className) || q(".sp-man")) return;
+    var post = q("#topic .post");
+    if (!post) return;
+    var host = qa("table.color td", post).sort(function (a, b) {
+      return b.textContent.length - a.textContent.length;
+    })[0];
+    if (!host || host.textContent.trim().length < 40) return;
+    var tid = (location.search.match(/[?&]t=(\d+)/) || [])[1] || "",
+      idx = -1;
+    MANUAL.forEach(function (m, i) {
+      if (m[0] === tid) idx = i;
+    });
+    var title = ((q(".av-thead .mtitle h1") || q(".av-thead .mtitle") || {}).textContent || d.title.split(" - ")[0] || "Manuale").trim();
+    /* righe: si spezza il testo ai <br>, i blocchi (citazioni, tabelle) restano interi */
+    var lines = [],
+      cur = [];
+    function flush() {
+      lines.push({ nodes: cur });
+      cur = [];
+    }
+    Array.prototype.slice.call(host.childNodes).forEach(function (n) {
+      if (n.nodeName === "BR") return flush();
+      if (n.nodeType === 1 && /^(P|DIV|TABLE|UL|OL|BLOCKQUOTE|H[1-6]|CENTER|HR)$/.test(n.nodeName)) {
+        flush();
+        lines.push({ block: n });
+        return;
+      }
+      cur.push(n);
+    });
+    flush();
+    function html(nodes) {
+      var w = d.createElement("div");
+      nodes.forEach(function (n) {
+        w.appendChild(n.cloneNode(true));
+      });
+      return w.innerHTML.trim();
+    }
+    function only(nodes, tag) {
+      var el = nodes.filter(function (n) {
+        return !(n.nodeType === 3 && !n.nodeValue.trim());
+      });
+      return el.length === 1 && el[0].nodeName === tag ? el[0] : null;
+    }
+    var intro = [],
+      secs = [],
+      sec = null,
+      list = null;
+    function put(h) {
+      (sec ? sec.body : intro).push(h);
+    }
+    function endList() {
+      if (!list) return;
+      var terms = list.every(function (x) {
+        return x.t;
+      });
+      put(
+        terms
+          ? '<dl class="sp-mdl">' +
+              list
+                .map(function (x) {
+                  return "<div><dt>" + x.t + "</dt><dd>" + x.d + "</dd></div>";
+                })
+                .join("") +
+              "</dl>"
+          : '<ul class="sp-mul">' +
+              list
+                .map(function (x) {
+                  return "<li>" + (x.t ? "<b>" + x.t + "</b> " : "") + x.d + "</li>";
+                })
+                .join("") +
+              "</ul>",
+      );
+      list = null;
+    }
+    lines.forEach(function (L) {
+      if (L.block) {
+        endList();
+        var bl = L.block;
+        if (bl.nodeName === "P" && !sec && bl.textContent.trim()) {
+          /* il vecchio [center] in cima diventa l'introduzione */
+          var ii = q("i", bl);
+          if (ii) intro.push('<p class="sp-mlead">' + ii.innerHTML + "</p>");
+          return;
+        }
+        put('<div class="sp-mblock">' + bl.outerHTML + "</div>");
+        return;
+      }
+      var nodes = L.nodes,
+        text = nodes
+          .map(function (n) {
+            return n.textContent;
+          })
+          .join("")
+          .trim();
+      if (!text && !nodes.some(function (n) { return n.nodeName === "IMG"; })) return endList();
+      var b = only(nodes, "B"),
+        it = only(nodes, "I"),
+        a = only(nodes, "A");
+      if (a && /#spy-(azioni|archetipi|talenti|dadi)$/.test(a.getAttribute("href") || "")) {
+        endList();
+        put(mWidget(a.getAttribute("href").split("#spy-")[1]));
+        return;
+      }
+      var tb = text.match(/^\[\s*tabella\s*:\s*(azioni|archetipi|talenti|dadi)\s*\]$/i);
+      if (tb) {
+        endList();
+        put(mWidget(tb[1].toLowerCase()));
+        return;
+      }
+      if (b && text.length < 90) {
+        endList();
+        sec = { t: b.innerHTML, body: [] };
+        secs.push(sec);
+        return;
+      }
+      if (it && text.length < 70) {
+        endList();
+        put('<h3 class="sp-mh3">' + it.innerHTML + "</h3>");
+        return;
+      }
+      var h = html(nodes);
+      if (/^-\s/.test(text)) {
+        h = h.replace(/^(\s|&nbsp;)*-\s*/, "");
+        var t = "",
+          dd = h,
+          mb = h.match(/^<b>([\s\S]*?)<\/b>\s*:?\s*/);
+        if (mb) {
+          t = mb[1];
+          dd = h.slice(mb[0].length);
+        } else {
+          var k = h.indexOf(": ");
+          if (k > 0 && k < 60 && h.slice(0, k).indexOf("<") < 0) {
+            t = h.slice(0, k);
+            dd = h.slice(k + 2);
+          }
+        }
+        (list = list || []).push({ t: t, d: dd });
+        return;
+      }
+      endList();
+      var co = text.match(/^(Nota|Attenzione|Esempio|Consiglio|Importante|In breve)\s*:/i);
+      if (co) {
+        var kind = co[1].toLowerCase().replace(/\s+/g, "-");
+        put('<aside class="sp-mco is-' + kind + '"><b>' + esc(co[1]) + "</b><p>" + h.replace(new RegExp("^(<[^>]+>)*\\s*" + co[1] + "\\s*:\\s*(</[^>]+>)?", "i"), "") + "</p></aside>");
+        return;
+      }
+      if (!sec && !intro.length && it) {
+        intro.push('<p class="sp-mlead">' + it.innerHTML + "</p>");
+        return;
+      }
+      put(sec ? "<p>" + h + "</p>" : '<p class="sp-mlead">' + h + "</p>");
+    });
+    endList();
+    if (!secs.length) return;
+    var words = host.textContent.split(/\s+/).length,
+      mins = Math.max(1, Math.round(words / 200));
+    var art = d.createElement("article");
+    art.className = "sp-man";
+    art.innerHTML =
+      '<header class="sp-man-cover"><span class="sp-man-stamp" aria-hidden="true">ANGEL<small>riservato</small></span>' +
+      '<p class="sp-man-k"><b>Manuale di ANGEL</b>' + (idx >= 0 ? "<span>capitolo " + pad(idx + 1) + " di " + pad(MANUAL.length) + "</span>" : "") + "<span>" + mins + " min di lettura</span><span>" + secs.length + " sezioni</span></p>" +
+      "<h1>" + esc(title) + "</h1>" + intro.join("") +
+      '<nav class="sp-man-ch" aria-label="Capitoli del manuale">' +
+      MANUAL.map(function (m, i) {
+        return '<a href="/?t=' + m[0] + '"' + (i === idx ? ' aria-current="page" class="on"' : "") + "><b>" + pad(i + 1) + "</b><span>" + esc(m[1]) + "<small>" + esc(m[2]) + "</small></span></a>";
+      }).join("") +
+      "</nav></header>" +
+      '<div class="sp-man-body"><nav class="sp-man-toc" aria-label="In questo capitolo"><p>In questo capitolo</p><ol>' +
+      secs.map(function (x, i) {
+        return '<li><a href="#sp-m' + (i + 1) + '"><b>' + pad(i + 1) + "</b>" + x.t + "</a></li>";
+      }).join("") +
+      '</ol></nav><div class="sp-man-main">' +
+      secs.map(function (x, i) {
+        return '<section class="sp-man-sec" id="sp-m' + (i + 1) + '"><h2><span>' + pad(i + 1) + "</span>" + x.t + "</h2>" + x.body.join("") + "</section>";
+      }).join("") +
+      "</div></div>" +
+      (idx >= 0
+        ? '<footer class="sp-man-nav">' +
+          (idx > 0 ? '<a class="is-prev" href="/?t=' + MANUAL[idx - 1][0] + '"><small>&larr; capitolo precedente</small><b>' + esc(MANUAL[idx - 1][1]) + "</b></a>" : "<span></span>") +
+          (idx < MANUAL.length - 1 ? '<a class="is-next" href="/?t=' + MANUAL[idx + 1][0] + '"><small>capitolo successivo &rarr;</small><b>' + esc(MANUAL[idx + 1][1]) + "</b></a>" : '<a class="is-next" href="/?f=65123373"><small>pronto? &rarr;</small><b>Scrivi il tuo dossier</b></a>') +
+          "</footer>"
+        : "");
+    host.innerHTML = "";
+    host.appendChild(art);
+    H.classList.add("sp-manual");
+    var td = host.closest("table.color");
+    td = td ? td.closest("td") : null;
+    if (td) td.classList.add("sp-man-td");
+    /* i talenti si sfogliano per archetipo */
+    art.addEventListener("click", function (e) {
+      var b = e.target.closest(".sp-mw-tabs button");
+      if (!b) return;
+      var w = b.closest(".sp-mw-tal"),
+        k = attr(b, "data-t");
+      qa(".sp-mw-tabs button", w).forEach(function (x) {
+        x.setAttribute("aria-selected", String(x === b));
+      });
+      qa(".sp-tals", w).forEach(function (p) {
+        p.hidden = attr(p, "data-p") !== k;
+      });
+    });
+    /* l'indice segue la lettura */
+    if ("IntersectionObserver" in window) {
+      var links = qa(".sp-man-toc a", art);
+      var io = new IntersectionObserver(
+        function (en) {
+          en.forEach(function (x) {
+            if (!x.isIntersecting) return;
+            links.forEach(function (l) {
+              l.classList.toggle("on", l.getAttribute("href") === "#" + x.target.id);
+            });
+          });
+        },
+        { rootMargin: "-20% 0px -70% 0px" },
+      );
+      qa(".sp-man-sec", art).forEach(function (x) {
+        io.observe(x);
+      });
+    }
+  }
+
   /* ---------- Prestavolti: la galleria si compone da sola dalle schede ---------- */
   function prestavolti() {
     if (B.id !== "forum" || !/[?&]f=65123374(&|$)/.test(location.search) || q(".ex-pv")) return;
@@ -9594,7 +10411,13 @@ var WG_CONFIG = {
       })
       .catch(function () {});
   }
+  var FRAMED = true;
+  try {
+    FRAMED = window.self !== window.top;
+  } catch (e) {}
   function home() {
+    if (FRAMED) return;
+    manual();
     prestavolti();
     if (B.id !== "board") return;
     icons();
@@ -9771,6 +10594,7 @@ var WG_CONFIG = {
     else load(p, p === "msg" ? MSG : HOME + "/?olf=falo");
   }
   function open(p) {
+    if (window.SPY_PHONE) return window.SPY_PHONE.app(p === "msg" ? "msg" : "linea");
     build();
     box.hidden = false;
     d.body.classList.add("olf-iris-open");
@@ -9782,6 +10606,7 @@ var WG_CONFIG = {
     d.body.classList.remove("olf-iris-open");
   }
   function toggle(p) {
+    if (window.SPY_PHONE) return window.SPY_PHONE.toggleApp(p === "msg" ? "msg" : "linea");
     if (box && !box.hidden) close();
     else open(p);
   }
