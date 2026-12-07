@@ -4984,3 +4984,5 @@ html.wg-light .sp-man-cover{background:radial-gradient(120% 140% at 100% 0%, rgb
 .sp-mblock .code{max-height:360px; overflow:auto!important; margin:0!important; border-radius:0 0 12px 12px!important; font:400 12.5px/1.6 var(--f-mono)!important}
 .sp-mcopy{margin:0 0 0 auto; padding:6px 12px 5px; border:0; border-radius:999px; background:var(--brass); font:400 7.5px/1 var(--f-pixel); letter-spacing:.06em; text-transform:uppercase; color:#fff; cursor:pointer}
 .sp-mcopy.is-ok{background:#5fd39a}
+.sp-mdl dt, .sp-mdl dd{display:block!important; float:none!important; width:auto!important; padding:0!important}
+.sp-mdl dt::before, .sp-mdl dt::after, .sp-mdl dd::before, .sp-mdl dd::after{content:none!important; display:none!important}
