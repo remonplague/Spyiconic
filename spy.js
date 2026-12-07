@@ -9046,6 +9046,139 @@ var WG_CONFIG = {
     if (n) n.textContent = Object.keys(seen).length;
   }
 
+  /* ---------- la barra delle applicazioni: menu Start, finestra aperta, orologio ---------- */
+  var START = [
+    ["Agenzia", [["Home", "/", "halo"], ["Bacheca", "/?f=65110566", "bell"], ["Presentazioni", "/?f=65110567", "lips"], ["Alleanze", "/?f=65110568", "link"], ["Il Manuale", "/?f=65123370", "book"]]],
+    ["Archivio agenti", [["Schedario", "/?f=65123371", "file"], ["Dossier approvati", "/?f=65123372", "star"], ["Dossier in revisione", "/?f=65123373", "hourglass"], ["Prestavolti", "/?f=65123374", "mask"], ["Richieste e legami", "/?f=65123375", "phone"]]],
+    ["Velvet City", [["Seraph Mall", "/?f=65123376"], ["The Halo", "/?f=65123377"], ["Mirror District", "/?f=65123378"], ["Neon Harbor", "/?f=65123379"], ["Velvet Heights", "/?f=65123380"], ["Vespera Plaza", "/?f=65123381"], ["Lowline", "/?f=65123382"], ["Vita di copertura", "/?f=65123383"]]],
+    ["Nel mondo", [["Europa", "/?f=65123384"], ["Asia e Oceania", "/?f=65123385"], ["Americhe e resto del mondo", "/?f=65123386"], ["Flashback", "/?f=65123387"]]],
+    ["Fuori servizio", [["Chiacchiere", "/?f=65123388", "star"], ["Giochi e contest", "/?f=65123389", "sparkle"], ["Archivio missioni", "/?f=65123390", "archive"], ["Utenti", "/?act=Members", "users"]]],
+  ];
+  function startMenu() {
+    if (q("#sp-start") || B.classList.contains("guest")) return;
+    var bar = q(".wg-topbar"),
+      brand = bar && q(".al-brand", bar);
+    if (!brand) return;
+    var nick = q(".wg-topbar .nick") || q(".menuwrap .nick"),
+      av = q(".wg-topbar .avatar img") || q(".menuwrap .avatar img");
+    function grp(g) {
+      return (
+        '<div class="sp-st-g"><p>' + esc(g[0]) + "</p>" +
+        g[1]
+          .map(function (x) {
+            return '<a href="' + x[1] + '">' + (x[2] ? "<i>" + ico(x[2]) + "</i>" : '<i class="is-pin"></i>') + "<span>" + esc(x[0]) + "</span></a>";
+          })
+          .join("") +
+        "</div>"
+      );
+    }
+    var m = d.createElement("nav");
+    m.id = "sp-start";
+    m.setAttribute("aria-label", "Menu Start");
+    m.innerHTML =
+      '<div class="sp-st-side" aria-hidden="true"><b>Spyiconic <span>ANGEL OS 2.0</span></b></div>' +
+      '<div class="sp-st-main"><div class="sp-st-head"><span class="sp-st-av">' + (av ? '<img src="' + esc(av.getAttribute("src")) + '" alt="">' : "") + "</span><span><b>" + esc(nick ? nick.textContent.trim() : "Agente") + "</b><small>accesso autorizzato</small></span></div>" +
+      '<div class="sp-st-cols"><div>' + grp(START[0]) + grp(START[1]) + grp(START[4]) + "</div><div>" + grp(START[2]) + grp(START[3]) + "</div></div>" +
+      '<p class="sp-st-foot"><span>Velvet City &middot; The Halo, livello -10</span><span>Esc per chiudere</span></p></div>';
+    B.appendChild(m);
+    function open(on) {
+      H.classList.toggle("spy-start", on);
+      brand.setAttribute("aria-expanded", String(on));
+    }
+    brand.setAttribute("aria-haspopup", "true");
+    brand.setAttribute("aria-expanded", "false");
+    brand.setAttribute("title", "Menu Start");
+    brand.addEventListener("click", function (e) {
+      e.preventDefault();
+      open(!H.classList.contains("spy-start"));
+    });
+    d.addEventListener("click", function (e) {
+      if (!H.classList.contains("spy-start")) return;
+      if (e.target.closest && (e.target.closest("#sp-start") || e.target.closest(".al-brand"))) return;
+      open(false);
+    });
+    d.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") open(false);
+    });
+  }
+  function taskbar() {
+    var bar = q(".wg-topbar");
+    if (!bar || !H.classList.contains("spy-tb")) return;
+    var brand = q(".al-brand", bar);
+    if (brand && !q(".sp-task-win", bar)) {
+      var here = q("ul.nav li:last-child") || null,
+        name = (here && here.textContent.trim()) || (B.id === "board" ? "Desktop" : (d.title || "").split(" - ")[0]);
+      var w = d.createElement("span");
+      w.className = "sp-task-win";
+      w.innerHTML = "<i></i><span>" + esc(name || "Spyiconic") + "</span>";
+      brand.parentNode.insertBefore(w, brand.nextSibling);
+    }
+    var right = q("ul.right", bar);
+    if (right && !q(".sp-tray-clock", right)) {
+      var li = d.createElement("li");
+      li.className = "sp-tray-clock";
+      li.setAttribute("title", "Ora di Velvet City");
+      li.innerHTML = "<b>--:--</b><small>Velvet City</small>";
+      var th = q(".al-theme", right);
+      right.insertBefore(li, th || null);
+      var tick = function () {
+        var t = vcNow();
+        q("b", li).textContent = pad(t.h) + ":" + pad(t.mi);
+      };
+      tick();
+      setInterval(tick, 20000);
+    }
+    startMenu();
+  }
+
+  /* ---------- adesivi: cuori, stelle, farfalle e ciliegie sulle finestre ---------- */
+  var STK = {
+    heart: '<svg viewBox="0 0 32 32"><path d="M16 28C8 22 3 17 3 11a6.5 6.5 0 0 1 13-1 6.5 6.5 0 0 1 13 1c0 6-5 11-13 17z" fill="#ff5aa5" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M8.5 9.5c1.4-1.6 3.4-1.7 4.6-.3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".85"/></svg>',
+    star: '<svg viewBox="0 0 32 32"><path d="M16 2.5l4.1 8.4 9.3 1.4-6.7 6.5 1.6 9.2L16 23.7l-8.3 4.3 1.6-9.2-6.7-6.5 9.3-1.4z" fill="#ffe58a" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><circle cx="12.5" cy="15" r="1.3" fill="#6b4a2a"/><circle cx="19.5" cy="15" r="1.3" fill="#6b4a2a"/><path d="M13.5 18.5c1.5 1.2 3.5 1.2 5 0" stroke="#6b4a2a" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>',
+    fly: '<svg viewBox="0 0 32 32"><path d="M16 11c-3-6-12-8-13-3s4 9 13 9c-9 0-11 6-8 9s8-2 8-9c0 7 5 12 8 9s1-9-8-9c9 0 14-4 13-9s-10-3-13 3z" fill="#8ecdfb" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/><path d="M16 8v19" stroke="#3b2630" stroke-width="2" stroke-linecap="round"/><path d="M16 8l-2-3M16 8l2-3" stroke="#3b2630" stroke-width="1.4" stroke-linecap="round"/></svg>',
+    cherry: '<svg viewBox="0 0 32 32"><path d="M13 9c2 6 1 11-2 14M19 8c-1 5 0 10 4 14M12 9c3-4 8-5 11-3" stroke="#5cbf6a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="10" cy="24" r="5.6" fill="#ff3d6e" stroke="#fff" stroke-width="2.2"/><circle cx="23" cy="23" r="5.6" fill="#ff3d6e" stroke="#fff" stroke-width="2.2"/><circle cx="8.3" cy="22.3" r="1.3" fill="#fff" opacity=".8"/></svg>',
+    lips: '<svg viewBox="0 0 32 32"><path d="M2.5 16c3-4.5 6.5-6.5 9-6.5 1.7 0 3.1.9 4.5 2 1.4-1.1 2.8-2 4.5-2 2.5 0 6 2 9 6.5-3 4.5-7.5 7.5-13.5 7.5S5.5 20.5 2.5 16z" fill="#ff4f9e" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M4 16h24" stroke="#c2166b" stroke-width="1.4" stroke-linecap="round"/></svg>',
+    spark: '<svg viewBox="0 0 32 32"><path d="M16 1.5c1.2 8 6.5 13.3 14.5 14.5-8 1.2-13.3 6.5-14.5 14.5-1.2-8-6.5-13.3-14.5-14.5 8-1.2 13.3-6.5 14.5-14.5z" fill="#fff" stroke="#ffb3d6" stroke-width="2" stroke-linejoin="round"/></svg>',
+  };
+  var STK_ORDER = ["heart", "star", "fly", "cherry", "lips", "spark"];
+  function sticker(host, kind, css) {
+    var s = d.createElement("span");
+    s.className = "sp-stk sp-stk-" + kind;
+    s.setAttribute("aria-hidden", "true");
+    s.style.cssText = css;
+    s.innerHTML = STK[kind];
+    host.appendChild(s);
+  }
+  function stickers() {
+    qa(".board > li.skin_tbl").forEach(function (cat, i) {
+      if (cat.getAttribute("data-stk")) return;
+      cat.setAttribute("data-stk", "1");
+      var bar = q(".mback_center", cat);
+      if (!bar) return;
+      sticker(bar, STK_ORDER[i % STK_ORDER.length], "right:110px;top:50%;margin-top:-17px;transform:rotate(" + ((i % 2 ? 1 : -1) * (8 + (i % 3) * 4)) + "deg)");
+    });
+    if (B.id !== "board") return;
+    var spots = [
+      [".sp-clock", "star", "right:12px;bottom:12px;transform:rotate(12deg)"],
+      [".sp-vlist", "lips", "right:14px;top:44px;transform:rotate(-10deg)"],
+      [".sp-brief", "heart", "right:14px;bottom:12px;transform:rotate(8deg)"],
+      [".sp-census-w", "fly", "right:12px;bottom:10px;transform:rotate(-8deg)"],
+      [".sp-latest", "cherry", "right:14px;bottom:12px;transform:rotate(6deg)"],
+    ];
+    spots.forEach(function (x) {
+      var w = q(x[0]);
+      if (!w || w.getAttribute("data-stk")) return;
+      w.setAttribute("data-stk", "1");
+      sticker(w, x[1], x[2]);
+    });
+    var side = q(".sp-hero-side");
+    if (side && !side.getAttribute("data-stk")) {
+      side.setAttribute("data-stk", "1");
+      sticker(side, "spark", "left:-6px;top:30px;width:40px;height:40px;transform:rotate(-8deg)");
+      sticker(side, "fly", "right:-4px;bottom:130px;width:42px;height:42px;transform:rotate(14deg)");
+    }
+  }
+
   /* nelle discussioni di gioco il testo diventa racconto */
   function gameTopic() {
     if (B.id !== "topic") return;
@@ -9073,6 +9206,8 @@ var WG_CONFIG = {
     gameTopic();
     themeNames();
     foot();
+    taskbar();
+    stickers();
   }
 
   /* =====================================================================
