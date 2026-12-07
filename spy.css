@@ -3601,7 +3601,8 @@ html body li.post .nick a, html body .al-pc-name a, html body h2, html body h3{t
    ===================================================================== */
 html.spy-ph body .wg-topbar{visibility:hidden!important; pointer-events:none!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important; filter:none!important; transform:none!important}
 html.spy-ph body>.menuwrap.Ghost, html.spy-ph body>div.Ghost{display:none!important}
-html.spy-ph .olf-who-pop{visibility:visible!important; pointer-events:auto!important; position:fixed!important; top:auto!important; left:auto!important; right:24px!important; bottom:24px!important; z-index:99995!important; max-height:calc(100vh - 48px); overflow:auto}
+html.spy-ph .olf-who-pop{visibility:visible!important; pointer-events:auto!important; position:fixed!important; top:auto!important; left:auto!important; right:22px!important; bottom:166px!important; z-index:99995!important; max-height:calc(100vh - 190px); overflow:auto}
+html.olf-framed #sp-flip, html.olf-framed #sp-phone{display:none!important}
 html.spy-ph .al-rail{top:50%!important}
 /* chiuso: il telefono a conchiglia */
 #sp-flip{position:fixed; right:22px; bottom:20px; z-index:99980; display:block; width:74px; height:128px; padding:0; border:0; background:none; cursor:pointer; filter:drop-shadow(0 14px 16px rgba(var(--shade-rgb),.45)); transform:rotate(-6deg); transition:transform .35s cubic-bezier(.2,.9,.25,1.2)}
@@ -3630,6 +3631,8 @@ html.spy-phone-open #sp-flip{transform:rotate(0) scale(.6); opacity:0; pointer-e
 @keyframes spy-open{0%{opacity:0; transform:translateY(30px) scale(.4) rotate(-6deg)}100%{opacity:1; transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-phone{animation:none}}
 .sp-p2{position:relative; display:flex; flex-direction:column; filter:drop-shadow(0 26px 40px rgba(var(--shade-rgb),.5))}
+#sp-phone div{margin-left:0; margin-right:0}
+.sp-p2>div{margin:0}
 .sp-p2-top, .sp-p2-bot{position:relative; background:linear-gradient(105deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 26%), linear-gradient(180deg,#ffd6ea,#ff9ccd 55%,#f472b6); box-shadow:inset 0 0 0 1px rgba(255,255,255,.7), inset 0 -6px 12px rgba(160,20,90,.3)}
 .sp-p2-top{padding:26px 14px 16px; border-radius:38px 38px 16px 16px}
 .sp-p2-ear{position:absolute; left:50%; top:10px; width:54px; height:6px; margin-left:-27px; border-radius:4px; background:rgba(120,20,70,.35); box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
@@ -3655,7 +3658,7 @@ html.wg-light .sp-p2-scr{background:linear-gradient(180deg,#fffafc,#ffeef6); box
 .sp-app i{position:relative; display:grid; place-items:center; width:48px; height:48px; border-radius:15px; background:linear-gradient(180deg, rgba(255,255,255,.75) 0%, rgba(255,255,255,0) 52%), var(--ag, linear-gradient(160deg,#ffb3d6,#ff4f9e)); box-shadow:inset 0 0 0 1px rgba(255,255,255,.6), inset 0 -3px 6px rgba(0,0,0,.12), 0 3px 8px rgba(var(--shade-rgb),.22); color:#fff; transition:transform .2s}
 .sp-app i svg{width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 0 rgba(0,0,0,.2))}
 .sp-app:hover i, .sp-app:focus-visible i{transform:translateY(-2px) scale(1.06); box-shadow:inset 0 0 0 1px rgba(255,255,255,.6), 0 0 0 3px rgba(var(--acc-rgb),.25), 0 6px 14px rgba(var(--shade-rgb),.3)}
-.sp-app span{font:400 7.5px/1.2 var(--f-pixel); letter-spacing:.02em; text-transform:uppercase; text-align:center; color:var(--text)}
+.sp-app span{font:400 8px/1.2 var(--f-pixel); letter-spacing:.02em; text-transform:uppercase; text-align:center; color:var(--text)}
 .sp-app-n{position:absolute; top:-5px; right:-5px; display:grid; place-items:center; min-width:18px; height:18px; padding:0 4px; border-radius:999px; background:#ff2f6d; box-shadow:0 0 0 2px var(--panel); font:700 9.5px/1 var(--f-mono); font-style:normal; color:#fff}
 .sp-app-n[hidden]{display:none}
 .sp-app-home i, .sp-app-tema i{--ag:linear-gradient(160deg,#ff9ccd,#ff4f9e)}
@@ -3675,7 +3678,7 @@ html.wg-light .sp-p2-scr{background:linear-gradient(180deg,#fffafc,#ffeef6); box
 .sp-pv-h b{font:800 15px/1 var(--f-display); text-transform:uppercase; color:var(--text-strong)}
 .sp-pv ul{display:flex; flex-direction:column; gap:6px; margin:0; padding:0; list-style:none}
 .sp-pv li{margin:0}
-.sp-pv li a{display:grid; grid-template-columns:52px minmax(0,1fr); gap:10px; align-items:center; padding:6px; border-radius:12px; background:var(--panel2); box-shadow:inset 0 0 0 1px var(--line2); color:var(--text)!important; text-decoration:none!important}
+.sp-pv li a{text-align:left; display:grid; grid-template-columns:52px minmax(0,1fr); gap:10px; align-items:center; padding:6px; border-radius:12px; background:var(--panel2); box-shadow:inset 0 0 0 1px var(--line2); color:var(--text)!important; text-decoration:none!important}
 .sp-pv li a:hover, .sp-pv li a:focus-visible{box-shadow:inset 0 0 0 1px var(--gold), 0 0 12px rgba(var(--acc-rgb),.25); outline:0}
 .sp-pv-img{height:40px; border-radius:9px; background:var(--panel3) center / cover no-repeat; filter:var(--photo)}
 .sp-pv li a:hover .sp-pv-img{filter:var(--photo-on)}

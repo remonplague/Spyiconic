@@ -9077,7 +9077,11 @@ var WG_CONFIG = {
     return q(".wg-topbar " + sel) || q(sel);
   }
   function phone() {
-    if (q("#sp-flip") || B.classList.contains("guest") || !q(".wg-topbar")) return;
+    var framed = true;
+    try {
+      framed = window.self !== window.top;
+    } catch (e) {}
+    if (framed || q("#sp-flip") || B.classList.contains("guest") || !q(".wg-topbar")) return;
     H.classList.add("spy-ph");
     var nick = orig(".nick"),
       av = orig(".avatar img"),
@@ -9191,7 +9195,7 @@ var WG_CONFIG = {
       }
     });
     d.addEventListener("click", function (e) {
-      if (box.hidden || e.target.closest("#sp-phone") || e.target.closest("#sp-flip")) return;
+      if (!e.isTrusted || box.hidden || e.target.closest("#sp-phone") || e.target.closest("#sp-flip")) return;
       open(false);
     });
     /* l'ora sullo schermo esterno e su quello interno; i numeri delle novita' */
