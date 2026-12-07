@@ -9607,7 +9607,7 @@ var WG_CONFIG = {
       d: "Boutique, fontane e maxischermi: migliaia di persone ogni giorno, e nessuna sa cosa c’è sotto i loro piedi. Il posto perfetto per un incontro che deve sembrare casuale.",
       p: ["Fontana degli Angeli", "Food court", "Boutique Seraphine"], ctl: "ANGEL, in incognito", r: 2,
       path: "M360 120L560 95L720 150L640 220L580 300L430 310L350 300L300 210Z" },
-    { f: "65123377", id: "halo", n: "The Halo", k: "Sotto il Seraph Mall", c: "#ffd6ec", x: 50.5, y: 34.2, z: 2.6, hq: 1,
+    { f: "65123377", id: "halo", n: "The Halo", k: "Sotto il Seraph Mall", c: "#f59bd0", x: 50.5, y: 34.2, z: 2.6, hq: 1,
       d: "Il quartier generale di ANGEL, sotto le gallerie commerciali. Si entra da un ascensore che scende più in basso del previsto. Qui aspettano l’handler, i gadget e l’incarico.",
       p: ["Sala briefing", "Laboratorio gadget", "Armadio delle coperture"], ctl: "ANGEL", r: 1,
       path: "M455 307.5a50 50 0 1 0 100 0a50 50 0 1 0 -100 0Z" },
@@ -10352,6 +10352,35 @@ var WG_CONFIG = {
     var td = host.closest("table.color");
     td = td ? td.closest("td") : null;
     if (td) td.classList.add("sp-man-td");
+    /* il modello si copia con un tasto */
+    qa(".sp-mblock .code_top", art).forEach(function (top) {
+      var code = top.parentNode.querySelector(".code");
+      if (!code) return;
+      var bt = d.createElement("button");
+      bt.type = "button";
+      bt.className = "sp-mcopy";
+      bt.textContent = "Copia";
+      bt.addEventListener("click", function () {
+        var txt = code.innerText;
+        (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject())
+          .then(function () {
+            bt.textContent = "Copiato";
+            bt.classList.add("is-ok");
+            setTimeout(function () {
+              bt.textContent = "Copia";
+              bt.classList.remove("is-ok");
+            }, 1800);
+          })
+          .catch(function () {
+            var r = d.createRange();
+            r.selectNodeContents(code);
+            var sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(r);
+          });
+      });
+      top.appendChild(bt);
+    });
     /* i talenti si sfogliano per archetipo */
     art.addEventListener("click", function (e) {
       var b = e.target.closest(".sp-mw-tabs button");
