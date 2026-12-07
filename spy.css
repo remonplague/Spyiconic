@@ -3550,6 +3550,7 @@ input[type=text], input[type=password], input[type=search], select, textarea{bor
  color-scheme:dark;
 }
 html.wg-light{
+ --chrome:linear-gradient(180deg,#ffffff 0%,#f4eef1 24%,#b8aab2 47%,#5f5059 50%,#dcd0d6 72%,#ffffff 100%);
  --page:#fde9f1; --frame:#fffafc; --panel:#ffffff; --panel2:#fff5f9; --panel3:#ffe9f2; --tile:#ffdeeb; --head:#fffafc;
  --line:#f9dce8; --line2:#f2c9da; --line3:#e6a9c4;
  --text:#2e1a24; --text-strong:#1c0b14; --soft:#3f2732; --muted:#6a4657; --dim:#7a5567; --faint:#93707f;
@@ -3786,8 +3787,8 @@ html.wg-light .board>li.skin_tbl{box-shadow:0 14px 40px rgba(200,90,140,.12)!imp
 .board .mtitle a{color:inherit!important}
 .board .mtitle::before{content:none!important}
 .board .mtitle::after{position:static!important; transform:none!important; margin:0!important; white-space:nowrap; font:italic 400 16px/1.2 var(--f-quote)!important; letter-spacing:0!important; text-transform:none!important; color:var(--gold-text)!important}
-html.wg-light .board .mtitle{color:#fff!important; text-shadow:0 1px 0 rgba(20,90,150,.75), 0 0 10px rgba(20,90,150,.3)!important}
-html.wg-light .board .mtitle::after{color:#103457!important; text-shadow:0 1px 0 rgba(255,255,255,.5)}
+html.wg-light .board .mtitle{color:#0c2a48!important; text-shadow:0 1px 0 rgba(255,255,255,.6)!important}
+html.wg-light .board .mtitle::after{color:#a3124f!important; text-shadow:0 1px 0 rgba(255,255,255,.55)}
 html.wg-light .board .mback_center{border-bottom-color:#8ecdfb!important}
 .board>li.skin_tbl:hover .mtitle{transform:none}
 .board>li.skin_tbl .big_list{padding:18px!important}
