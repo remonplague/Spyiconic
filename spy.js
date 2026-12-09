@@ -278,16 +278,16 @@ var WG_CONFIG = {
     return { k: k, n: n, re: re, name: name, land: land, kanji: rn, c: c, f: LC, svg: svg };
   }
   var VILL = [
-    god("face", 1, "F", "Face", "Il volto: fascino, copertura e infiltrazione sociale", "#FF4FA3", /^face|volto|seduttr|infiltrat/, '<path d="M3 12c2-3 4.5-4 6-4 1 0 2 .6 3 1.4C13 8.6 14 8 15 8c1.5 0 4 1 6 4-2 3-5 5-9 5s-7-2-9-5z"/><path d="M3 12h18"/>'),
-    god("glitch", 2, "G", "Glitch", "La rete: hacking, segnali e sorveglianza", "#46DDEB", /glitch|hacker|rete|segnal/, '<path d="M8 6 3 12l5 6M16 6l5 6-5 6"/><path d="M13.5 4.5 10.5 19.5"/>'),
-    god("ghost", 3, "G", "Ghost", "L’ombra: furti, scassi e passi che nessuno sente", "#A98BFF", /ghost|ombra|ladr|scass|gatta/, '<path d="M2 9c3-2 6-2 10 0 4-2 7-2 10 0-.5 4-2.5 7-5 7-2 0-3-2-5-2s-3 2-5 2c-2.5 0-4.5-3-5-7z"/><circle cx="7.5" cy="11" r="1.3"/><circle cx="16.5" cy="11" r="1.3"/>'),
-    god("striker", 4, "S", "Striker", "Il colpo: combattimento, protezione e prove di forza", "#FF6B6B", /striker|colpo|lama|combatt|guardia/, '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'),
-    god("driver", 5, "D", "Driver", "La fuga: guida, inseguimenti e uscite di scena", "#FFB547", /driver|pilot|autist|fuga|ruota/, '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M3.6 10.4c3 .9 5.3 1.4 6.1 1.6M20.4 10.4c-3 .9-5.3 1.4-6.1 1.6M12 14.4V21"/>'),
-    god("gadget", 6, "G", "Gadget", "Il congegno: invenzioni, laboratorio ed esplosivi", "#9BE564", /gadget|congegn|inventor|ingegner|laborat/, '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'),
-    god("mastermind", 7, "M", "Mastermind", "La mente: piani, contatti e persone da leggere", "#D7CCFF", /mastermind|mente|strateg|handler/, '<path d="M3.5 18 2.5 7.5l5 4 4.5-7 4.5 7 5-4-1 10.5z"/><path d="M3.5 21h17"/>'),
+    god("face", 1, "F", "Face", "Il volto: fascino, copertura e infiltrazione sociale", "#F2294E", /^face|volto|seduttr|infiltrat/, '<path d="M3 12c2-3 4.5-4 6-4 1 0 2 .6 3 1.4C13 8.6 14 8 15 8c1.5 0 4 1 6 4-2 3-5 5-9 5s-7-2-9-5z"/><path d="M3 12h18"/>'),
+    god("glitch", 2, "G", "Glitch", "La rete: hacking, segnali e sorveglianza", "#2FC9C0", /glitch|hacker|rete|segnal/, '<path d="M8 6 3 12l5 6M16 6l5 6-5 6"/><path d="M13.5 4.5 10.5 19.5"/>'),
+    god("ghost", 3, "G", "Ghost", "L’ombra: furti, scassi e passi che nessuno sente", "#8C86B0", /ghost|ombra|ladr|scass|gatta/, '<path d="M2 9c3-2 6-2 10 0 4-2 7-2 10 0-.5 4-2.5 7-5 7-2 0-3-2-5-2s-3 2-5 2c-2.5 0-4.5-3-5-7z"/><circle cx="7.5" cy="11" r="1.3"/><circle cx="16.5" cy="11" r="1.3"/>'),
+    god("striker", 4, "S", "Striker", "Il colpo: combattimento, protezione e prove di forza", "#FF7A3D", /striker|colpo|lama|combatt|guardia/, '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'),
+    god("driver", 5, "D", "Driver", "La fuga: guida, inseguimenti e uscite di scena", "#E8A92A", /driver|pilot|autist|fuga|ruota/, '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M3.6 10.4c3 .9 5.3 1.4 6.1 1.6M20.4 10.4c-3 .9-5.3 1.4-6.1 1.6M12 14.4V21"/>'),
+    god("gadget", 6, "G", "Gadget", "Il congegno: invenzioni, laboratorio ed esplosivi", "#8DBF4E", /gadget|congegn|inventor|ingegner|laborat/, '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'),
+    god("mastermind", 7, "M", "Mastermind", "La mente: piani, contatti e persone da leggere", "#C6C6CE", /mastermind|mente|strateg|handler/, '<path d="M3.5 18 2.5 7.5l5 4 4.5-7 4.5 7 5-4-1 10.5z"/><path d="M3.5 21h17"/>'),
   ];
-  var NUKE = { k: "altro", name: "Fuori protocollo", land: "Contatti, civili e talenti senza etichetta", kanji: "✦", c: "#C9BEDC", svg: '<path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/>' };
-  var NONE = { k: "none", name: "", land: "", kanji: "✦", c: "#FF4FA3", svg: '<path d="M12 4c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3z"/><path d="M5 13c2.4 1.6 4.6 2.4 7 2.4s4.6-.8 7-2.4M8 18.5c1.4.7 2.7 1 4 1s2.6-.3 4-1"/>' };
+  var NUKE = { k: "altro", name: "Fuori protocollo", land: "Contatti, civili e talenti senza etichetta", kanji: "✦", c: "#9A9AA3", svg: '<path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/>' };
+  var NONE = { k: "none", name: "", land: "", kanji: "✦", c: "#F2294E", svg: '<path d="M12 4c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3z"/><path d="M5 13c2.4 1.6 4.6 2.4 7 2.4s4.6-.8 7-2.4M8 18.5c1.4.7 2.7 1 4 1s2.6-.3 4-1"/>' };
   /* i talenti del Protocollo Angel: sei per archetipo. Nel dossier basta scrivere il nome,
      la skin aggiunge effetto, frequenza e colore. u = quando si usa */
   window.SPY_TALENTI = {
@@ -9497,7 +9497,7 @@ var WG_CONFIG = {
     themeNames();
     foot();
     phone();
-    stickers();
+    /* v5 noir: niente adesivi */
   }
 
   /* =====================================================================
@@ -9591,35 +9591,35 @@ var WG_CONFIG = {
 
   /* ---------- la mappa operativa di Velvet City: distretti, zoom e il fascicolo di ogni zona ---------- */
   var DIST = [
-    { f: "65123380", id: "heights", n: "Velvet Heights", k: "Le colline · nord-ovest", c: "#c48bff", x: 16.5, y: 18.5, z: 1.9,
+    { f: "65123380", id: "heights", n: "Velvet Heights", k: "Le colline · nord-ovest", c: "#a99bd6", x: 16.5, y: 18.5, z: 1.9,
       d: "Ville con piscina a sfioro, cancelli che si aprono solo su invito e feste che finiscono all’alba, o in cronaca. Qui i segreti costano più delle case.",
       p: ["Hotel Belladonna", "Villa Sinclair", "Il belvedere di mezzanotte"], ctl: "Le vecchie famiglie", r: 3,
       path: "M0 0H330L360 120L300 210L160 225L0 240Z" },
-    { f: "65123381", id: "vespera", n: "Vespera Plaza", k: "Centro direzionale · nord", c: "#8f9bff", x: 53, y: 9, z: 2,
+    { f: "65123381", id: "vespera", n: "Vespera Plaza", k: "Centro direzionale · nord", c: "#8fa4bd", x: 53, y: 9, z: 2,
       d: "Torri di vetro, maxischermi e la sede della Vespera Corp. Ogni lampione ha una telecamera, ogni telecamera ha un archivio, e qualcuno lo sta leggendo.",
       p: ["Torre Vespera", "La piazza degli schermi", "Sky lounge al sessantesimo piano"], ctl: "Vespera Corp", r: 4,
       path: "M330 0H700L720 150L560 95L360 120Z" },
-    { f: "65123383", id: "vita", n: "Vita di copertura", k: "Campus e quartieri · est", c: "#8ee3a8", x: 79, y: 30, z: 1.8,
+    { f: "65123383", id: "vita", n: "Vita di copertura", k: "Campus e quartieri · est", c: "#8dbf4e", x: 79, y: 30, z: 1.8,
       d: "Lezioni, turni al bar, coinquilini e cene di famiglia: la vita che gli agenti devono proteggere. È il distretto più tranquillo, finché qualcuno non suona al citofono.",
       p: ["Velvet University", "Il caffè sotto casa", "Appartamenti condivisi"], ctl: "Nessuno, per ora", r: 1,
       path: "M700 0H1000V330C960 348 910 380 860 410L740 330L640 220L720 150Z" },
-    { f: "65123376", id: "seraph", n: "Seraph Mall", k: "Il cuore della città", c: "#ff4fa3", x: 62, y: 31, z: 2,
+    { f: "65123376", id: "seraph", n: "Seraph Mall", k: "Il cuore della città", c: "#f2294e", x: 62, y: 31, z: 2,
       d: "Boutique, fontane e maxischermi: migliaia di persone ogni giorno, e nessuna sa cosa c’è sotto i loro piedi. Il posto perfetto per un incontro che deve sembrare casuale.",
       p: ["Fontana degli Angeli", "Food court", "Boutique Seraphine"], ctl: "ANGEL, in incognito", r: 2,
       path: "M360 120L560 95L720 150L640 220L580 300L430 310L350 300L300 210Z" },
-    { f: "65123377", id: "halo", n: "The Halo", k: "Sotto il Seraph Mall", c: "#f59bd0", x: 50.5, y: 34.2, z: 2.6, hq: 1,
+    { f: "65123377", id: "halo", n: "The Halo", k: "Sotto il Seraph Mall", c: "#e8e8ec", x: 50.5, y: 34.2, z: 2.6, hq: 1,
       d: "Il quartier generale di ANGEL, sotto le gallerie commerciali. Si entra da un ascensore che scende più in basso del previsto. Qui aspettano l’handler, i gadget e l’incarico.",
       p: ["Sala briefing", "Laboratorio gadget", "Armadio delle coperture"], ctl: "ANGEL", r: 1,
       path: "M455 307.5a50 50 0 1 0 100 0a50 50 0 1 0 -100 0Z" },
-    { f: "65123378", id: "mirror", n: "Mirror District", k: "Moda e redazioni · ovest", c: "#ffb547", x: 17, y: 65, z: 1.8,
+    { f: "65123378", id: "mirror", n: "Mirror District", k: "Moda e redazioni · ovest", c: "#e8a92a", x: 17, y: 65, z: 1.8,
       d: "Passerelle, atelier e redazioni: tra un casting e un servizio fotografico una voce fa il giro della città in poche ore. Ogni foto è un indizio, ogni flash un rischio.",
       p: ["La passerella del Mirror", "Redazione di Mirror Magazine", "Atelier e showroom"], ctl: "Le riviste", r: 2,
       path: "M0 240L160 225L300 210L350 300L430 310L330 410L360 600H0Z" },
-    { f: "65123382", id: "lowline", n: "Lowline", k: "Il circuito · sud-est", c: "#ff6b6b", x: 71.5, y: 63, z: 2,
+    { f: "65123382", id: "lowline", n: "Lowline", k: "Il circuito · sud-est", c: "#ff7a3d", x: 71.5, y: 63, z: 2,
       d: "Parcheggi sotterranei, garage senza insegna e il circuito clandestino di Headlock. Le regole non sono scritte: le scrive chi resta in piedi.",
       p: ["Il ring di Headlock", "Garage 13", "Il club senza nome"], ctl: "Headlock", r: 5,
       path: "M640 220L740 330L860 410C800 445 720 462 650 476L560 420L580 300Z" },
-    { f: "65123379", id: "harbor", n: "Neon Harbor", k: "Il porto · sud", c: "#46ddeb", x: 48, y: 78, z: 1.9,
+    { f: "65123379", id: "harbor", n: "Neon Harbor", k: "Il porto · sud", c: "#2fc9c0", x: 48, y: 78, z: 1.9,
       d: "Gli yacht attraccano accanto ai magazzini del porto. Container, scambi notturni e feste in barca che non finiscono mai sul giornale.",
       p: ["Molo 9", "Yacht club", "Magazzini doganali"], ctl: "Contrabbandieri e armatori", r: 4,
       path: "M430 310L580 300L560 420L650 476C590 500 520 545 470 600H360L330 410Z" },
@@ -10001,6 +10001,7 @@ var WG_CONFIG = {
   }
 
   /* ---------- brillantini: piccole stelle a quattro punte che si accendono e si spengono ---------- */
+  /* la pioggia sulla citta': righe sottili che cadono di traverso, qualche goccia piu' luminosa */
   function glitter() {
     var cv = q("canvas.sp-glitter");
     if (!cv || cv.getAttribute("data-on")) return;
@@ -10009,7 +10010,7 @@ var WG_CONFIG = {
       W = 0,
       Hh = 0,
       dpr = Math.min(2, window.devicePixelRatio || 1),
-      st = [],
+      drops = [],
       seen = true,
       last = 0;
     function size() {
@@ -10019,43 +10020,43 @@ var WG_CONFIG = {
       cv.width = Math.round(W * dpr);
       cv.height = Math.round(Hh * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      st = [];
-      var n = Math.round((W * Hh) / 14000);
-      for (var i = 0; i < n; i++) st.push({ x: Math.random() * W, y: Math.random() * Hh * 0.8, r: Math.random() * 3.2 + 1.2, s: Math.random() * 0.0016 + 0.0006, o: Math.random() * 6.28, p: Math.random() < 0.35 });
+      drops = [];
+      var n = Math.round((W * Hh) / 4200);
+      for (var i = 0; i < n; i++) drops.push({ x: Math.random() * (W + 200) - 100, y: Math.random() * Hh, l: Math.random() * 18 + 8, v: Math.random() * 7 + 9, a: Math.random() * 0.22 + 0.06, red: Math.random() < 0.05 });
     }
-    function spark(x, y, r, a, pink) {
-      ctx.globalAlpha = a;
-      ctx.fillStyle = pink ? "#ffc2e2" : "#ffffff";
-      ctx.beginPath();
-      ctx.moveTo(x, y - r * 2);
-      ctx.quadraticCurveTo(x, y, x + r * 2, y);
-      ctx.quadraticCurveTo(x, y, x, y + r * 2);
-      ctx.quadraticCurveTo(x, y, x - r * 2, y);
-      ctx.quadraticCurveTo(x, y, x, y - r * 2);
-      ctx.fill();
-    }
-    function draw(t) {
+    function draw() {
       ctx.clearRect(0, 0, W, Hh);
-      for (var i = 0; i < st.length; i++) {
-        var s = st[i],
-          k = RM ? 0.6 : Math.max(0, Math.sin(t * s.s + s.o));
-        if (k > 0.02) spark(s.x, s.y, s.r * (0.5 + k * 0.6), k * 0.9, s.p);
+      ctx.lineWidth = 1;
+      for (var i = 0; i < drops.length; i++) {
+        var d = drops[i];
+        ctx.strokeStyle = d.red ? "rgba(242,41,78," + (d.a * 1.8).toFixed(3) + ")" : "rgba(220,226,232," + d.a.toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.moveTo(d.x, d.y);
+        ctx.lineTo(d.x - d.l * 0.22, d.y + d.l);
+        ctx.stroke();
+        if (!RM) {
+          d.y += d.v;
+          d.x -= d.v * 0.22;
+          if (d.y > Hh) {
+            d.y = -d.l;
+            d.x = Math.random() * (W + 200) - 100;
+          }
+        }
       }
-      ctx.globalAlpha = 1;
     }
     function loop(t) {
-      if (seen && t - last > 60) {
-        draw(t);
+      if (seen && t - last > 33) {
+        draw();
         last = t;
       }
       if (!RM) requestAnimationFrame(loop);
     }
     size();
-    draw(0);
+    draw();
     if (!RM) requestAnimationFrame(loop);
     window.addEventListener("resize", function () {
       size();
-      draw(performance.now());
+      draw();
     });
     if ("IntersectionObserver" in window)
       new IntersectionObserver(function (e) {
