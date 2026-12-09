@@ -5043,7 +5043,7 @@ html.wg-light{
  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
  --scan:none;
  --photo:grayscale(1) contrast(1.1) brightness(.92); --photo-on:grayscale(1) contrast(1.05) brightness(1);
- --hero-title:#ffffff;
+ --hero-title:#ffffff; --grid:none; --dots:none;
  color-scheme:light;
 }
 
@@ -5226,3 +5226,33 @@ html.wg-light .sp-man-cover{background:linear-gradient(135deg, #111113, #1f2123)
 /* ---------- piccoli dettagli ---------- */
 .sp-stk{display:none!important}
 .sp-foot q{font-family:var(--f-quote)!important}
+
+/* ---------- seconda passata: testata, ritratti, pillole, dettagli sporchi ---------- */
+.container>.header, h1.header.wg-hero{background-color:#0a0a0b!important; background-blend-mode:luminosity!important}
+.container>.header::before, h1.header.wg-hero::before{background:linear-gradient(180deg, rgba(6,6,7,.35), rgba(6,6,7,.15) 40%, rgba(6,6,7,.9)), var(--scan)!important}
+.container>.header::after{background:var(--gold)!important; height:2px!important; box-shadow:0 0 14px rgba(var(--acc-rgb),.6)!important}
+.container>.header a>span:not(.wg-tagline){transform:none!important; font-weight:700!important; letter-spacing:.06em!important}
+/* il titolo dell'arrivo: la riga rossa sotto, come un taglio */
+.sp-word-big::before{left:0!important; right:38%!important; top:auto!important; bottom:-.06em!important; height:.07em!important; transform:skewX(-20deg)!important}
+/* ritratti in bianco e nero, il colore torna quando li guardi */
+.al-pc-pic img, .al-me-pic img, .sp-badge-pic img, .sp-ar-pic img, .sp-ar img, .sp-arr img, .tc-staff-list img{filter:grayscale(1) contrast(1.12) brightness(.95)!important; transition:filter .6s ease, transform 8s ease!important}
+li.post:hover .al-pc-pic img, .al-me-pic:hover img, .sp-badge:hover .sp-badge-pic img, .sp-ar a:hover img, .sp-arr a:hover img{filter:grayscale(0) contrast(1.02)!important}
+.al-pc-pic, .av-pic, .al-me-pic{border-radius:4px!important}
+.al-pc-pic::after, .al-me-pic::after, .sp-holo{background:linear-gradient(115deg, transparent 30%, rgba(255,255,255,.12) 45%, transparent 60%) 0 0 / 250% 100%!important}
+.sp-badge-pic{border-radius:3px!important}
+/* niente pillole morbide: tasti e linguette tagliati */
+.wg-hub-tabs button, .wg-hub [role=tab], .sp-nuovo, .sp-memo i, .al3-pbtn, .olf-who-btn, .sp-p2-who{border-radius:2px!important}
+.wg-hub-tabs button.on, .wg-hub-tabs [aria-selected="true"]{background:var(--gold)!important; color:#ffffff!important; box-shadow:none!important}
+.board>li.skin_tbl, #forum .container>.board>li.skin_tbl, .board .skin_tbl{border-radius:4px!important}
+/* il briefing: appunti battuti a macchina */
+.sp-memo em, .sp-memo>span small{font-family:var(--f-script)!important; font-style:normal!important; font-size:13px!important; letter-spacing:0!important}
+.sp-memo time{border-radius:0!important}
+/* le foto delle sezioni tremano un attimo, come una cassetta rovinata */
+@keyframes spy-vhs{0%,100%{transform:translate(0,0)}20%{transform:translate(-2px,1px)}40%{transform:translate(2px,-1px)}60%{transform:translate(-1px,0)}80%{transform:translate(1px,1px)}}
+.board .big_list>li.wg-card.has-img:hover::before{animation:spy-vhs .35s steps(3) 1}
+@media (prefers-reduced-motion:reduce){.board .big_list>li.wg-card.has-img:hover::before{animation:none}}
+/* timbri e nastri */
+.sp-ds .sp-stamp, .sp-ds [class*=stamp]{color:rgba(234,49,80,.85)!important; border-color:rgba(234,49,80,.75)!important}
+.sp-foot{border-top:1px solid var(--line2)}
+.al-latest .wg-hub-tabs button, .sp-latest .wg-hub-tabs button, .wg-hub-tabs button{border-radius:0!important; clip-path:polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%)}
+.al-latest .wg-hub-tabs button.on, .sp-latest .wg-hub-tabs button.on{background:var(--gold)!important; color:#ffffff!important; border-color:var(--gold)!important}
