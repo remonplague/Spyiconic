@@ -21,18 +21,21 @@ Oltre la Foschia; identita' grafica, homepage, dossier, sistema di gioco e funzi
 `forumfree/colori-e-stili.css` e' una base di emergenza: vale solo se i file di GitHub non arrivano e
 nelle pagine di errore ("Segnale perso"), dove ForumFree non carica i riquadri HTML.
 
-## L'identita'
+## L'identita' (v5, noir)
 
-- **Copertura** (giorno, predefinito): griglia rosa confetto, finestre bianche con le barre azzurre.
-  **Missione** (notte): nero caldo, vetro scuro, rosa e azzurro. L'app Tema del telefono cambia tema.
-- Niente barra dei menu: il menu e' un **telefono a conchiglia** in basso a destra (Alt+M). Chiuso mostra
-  l'ora di Velvet City e le novita'; aperto mostra le app: sezioni, Linea aperta, Messaggi, Notifiche,
-  Discussioni, Tocca a te, Identita', Utenti, Cerca, Account, Tema. La barra di ForumFree resta nascosta.
-- **Linea aperta** (la tagboard, come una chat di gruppo) e **Messaggi** (il Messenger di ForumFree vestito
-  da SMS) si aprono dentro lo schermo del telefono; dalla app Messaggi si apre anche il Messenger completo.
-- Ogni riquadro e' una **finestra di ANGEL OS**; le sezioni sono polaroid; chi scrive porta il **tesserino**.
-- Caratteri: Unbounded, Bodoni Moda, Manrope, Space Mono, Silkscreen, Nothing You Could Do.
-- Foto da Unsplash; ali, aureola, telefoni, mappa e simboli degli archetipi sono disegnati in codice.
+- Ispirazione: Nikita, Deadly Class, Charlie's Angels, con il taglio cinematografico di Excelsior.
+  **Missione** (scuro, predefinito): nero e grigi come una pellicola, grana, pioggia sulla citta'.
+  **Copertura** (chiaro): carta bianca, barre nere. Un solo colore, il **cremisi**. L'app Tema del telefono cambia tema.
+- Foto in bianco e nero (i ritratti prendono colore quando li guardi), angoli vivi, angolini rossi sui fascicoli.
+- Caratteri: Oswald (titoli), Bodoni Moda (eleganza e citazioni), Manrope (testo), Space Mono (etichette e dati),
+  Special Elite (appunti battuti a macchina).
+- Il colore si cambia in un punto solo: `css/8-noir.css` (variabili) e la funzione `noir()` di `build.py`, che
+  converte i rosa del vecchio tema in cremisi o grigi e gli azzurri in acciaio.
+- **Tornare alla versione rosa (v4.4)**: rimettere il commit `2a42663071130f80ee784dddde21a88bd6b8fe87` nel
+  riquadro "in cima" di ForumFree (quattro volte). I sorgenti della v4.4 sono nella cronologia del progetto.
+- Il menu e' un **telefono a conchiglia** in basso a destra (Alt+M), ora nero: app per sezioni, Linea aperta
+  (la tagboard come chat), Messaggi (il Messenger vestito da SMS), Notifiche, Discussioni, Tocca a te,
+  Identita', Utenti, Cerca, Account, Tema.
 
 ## La homepage
 

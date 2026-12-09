@@ -18,11 +18,11 @@
   var H = document.documentElement;
   /* segnale per la base di emergenza in "Colori e stili": la grafica completa e' arrivata */
   H.classList.add('olf-skin', 'spy-skin');
-  /* tema: Copertura (predefinito, chiaro) o Missione (scuro); il menu e' il telefono a conchiglia in basso a destra */
+  /* tema: Missione (predefinito, scuro, v5 noir) o Copertura (chiaro); il menu e' il telefono a conchiglia in basso a destra */
   H.classList.add('spy-ph');
   /* dentro le app del telefono (Linea aperta, Messaggi) le pagine si vestono da schermo di cellulare */
   try { if (window.self !== window.top && /^spy-phone/.test(window.name)) H.classList.add('spy-in-phone'); } catch (e) {}
-  try { if (localStorage.getItem('wg-theme') !== 'dark') H.classList.add('wg-light'); } catch (e) { H.classList.add('wg-light'); }
+  try { if (localStorage.getItem('wg-theme') === 'light') H.classList.add('wg-light'); } catch (e) {}
   /* ingresso riservato: chi non ha un account vede solo il camerino */
   var b = document.body;
   if (!b || !/(^|\s)guest(\s|$)/.test(b.className)) return;
